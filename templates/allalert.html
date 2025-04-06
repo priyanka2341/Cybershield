@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'icofont/icofont.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        a.a4{padding-top: 4px; padding-bottom: 4px;padding-left: 20px;text-decoration: none;font-size: 20px;border-top: 2px solid black;}
+        a.a4:hover{padding-bottom:6px;padding-top: 2px;}
+        a.a4:active{background-color: antiquewhite;}
+        a.a2{padding-left:1px;font-size: 17px;}
+        a.a2:hover{padding-left:15px;}
+    </style>
+</head>
+<body >
+    <div class="row mt-2" style="background-color:#e0d7d7;;">
+        <marquee style="background-color: black;color:white;font-size: 20px;margin-left:0px">At CyberShield we provide you detail information about the attacks and ways to deal with them. UNDER ATTACK? S.O.S.LINE 800.8000.8000</marquee>
+        <div class="col-3">
+        </div>
+        <div class="col-6">
+        <img src="{% static 'images/cyber_alert_point.png' %}" data-aos="zoom-in" data-aos-duration="2000">
+        <!--<h1 class="pt-4" style="color:black;text-align: center;">CYBER ALERTS</h1>-->
+        </div>
+        <div class="col-3"></div>
+    </div>
+<div class="row mt-3 mb-3">
+    <div class="col-3"></div>
+    <div class="col-6">
+        {%for i in data%}
+        <div class="row">
+        <a href="{% url 'detailalert' id=i.id%}" class="a4"><center><strong>{{i.name}}</strong></center></a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="col-3"></div>
+</div>
+<div class="row p-4" style="background-color: #f1ecec;">
+    <div class="col-2"></div>
+    <div class="col-8" data-aos="fade-up">
+      <center>
+          <img src="{% static 'images/sectips-bg.png' %}" class="m-0" style="width:10rem">
+          <p style="font-size: 35px;color:rgb(0, 0, 0)"><b>Explore more ways that<br> we keep you safe online</b></p>
+      </center>
+      <div class="d-flex flex-wrap justify-content-center">
+          <div class="card m-2 rounded" style="width: 18rem;">
+              <div class="card-body">
+                  <h2 class="card-title">Cyber Laws</h2>
+                  <p class="card-text">All the laws related to cyber crimes are stated below</p>
+                  <a href="{% url 'alllaws' %}" class="card-link" style="text-decoration: none;"><i class="icofont-arrow-right icofont-3x text-dark"></i></a>
+              </div>
+          </div>
+          <div class="card m-2 rounded" style="width: 18rem;">
+              <div class="card-body">
+                  <h2 class="card-title">Security Tips</h2>
+                  <p class="card-text">Learn more about how we provide security alerts.</p>
+                  <a href="{% url 'allsecurity_tips' %}" class="card-link" style="text-decoration: none;"><i class="icofont-arrow-right icofont-3x text-dark"></i></a>
+              </div>
+          </div>
+          <div class="card m-2 rounded" style="width: 18rem;">
+              <div class="card-body">
+                  <h2 class="card-title">Security Threats</h2>
+                  <p class="card-text">Learn more about the security threats that affect you.</p>
+                  <a href="{% url 'allthreats' %}" class="card-link" style="text-decoration: none;"><i class="icofont-arrow-right icofont-3x text-dark"></i></a>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+    <div class="col-2"></div>
+  </div>
+{% endblock %}

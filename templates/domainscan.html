@@ -1,0 +1,97 @@
+
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        background-color:rgb(251, 236, 236);
+    }
+    .title-container {
+        display: flex;
+        margin-left: 280px;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+        background-color: black;
+    }
+
+    .btn-scan {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-scan:hover {
+        background-color: #e2b5b2;
+    }
+
+    .description {
+        color: white;
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .logo {
+        animation: pulse 2s infinite;
+    }
+    
+</style>
+<div class="title-container">
+    <img class="logo img-fluid" src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 20px;" alt="CyberShield Logo">&nbsp;
+        <h1 class="mt-4" style="color: black;font-size: 70px;margin-left: 20px;">CYBERSHIELD</h1>
+</div><br>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6" style="width: 60%;margin-right: 50px;">
+            <div class="card p-4">
+                <div class="text-center mb-3">
+                    <img src={% static "images/secure.png" %} style="width:80px;margin-left: 20px;margin-top: 1px;">&nbsp;&nbsp;
+                    <h1 style="text-align: center;font-weight: bold;margin-top: 17px;color: white;font-size: 50px;">DOMAIN SCANNING</h1><br>
+                    <p class="description">Domain scanning is an essential aspect of cybersecurity aimed at assessing the security posture of internet domains. CyberShield is your ultimate protector against open ports. Just enter the domain and let CyberShield do the rest!</p>
+                </div>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <p class="text-danger">{{ msg }}</p>
+                    <div class="form-group">
+                        <label for="domain" style="color: white;font-size: 20px;"><b>Enter Domain<span style="color:red">*</span></b></label>
+                        <input class="form-control" pattern="^(?!:\/\/)(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$" name="domain" id="domain" style="width:100%;" placeholder="example.com">
+                    </div>
+                    <button type="submit" class="btn btn-scan btn-block form-control mt-3" onclick="return  validateDomain()">Scan Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function validateDomain() {
+        var domainInput = document.getElementById("domain").value;
+        
+        // Regular expression to match domain with .com, .in, or .org TLD
+        var domainRegex = /\.(com|in|org|gov|edu|info|biz|co|tv|me|au|cn|fr|us)$/i;
+        
+        // Check if the entered domain matches the regular expression
+        if (!domainRegex.test(domainInput)) {
+            alert("Please enter a valid domain with valid top level domain(example .com, .in, or .org TLD.)");
+            return false; // Prevent form submission
+        }
+        
+        return true; // Allow form submission
+    }
+</script>
+{% endblock %}

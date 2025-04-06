@@ -1,0 +1,17 @@
+{% block content %}
+{% load static %}
+<body style="background-color:rgb(251, 236, 236);">
+<h1 style="text-align:center;font-size: 50px;background-color: black;color: white;">URL Analysis Result</h1><br><br>
+<h1 style="font-size: 80px;margin-left: 100px;"><img src={% static 'images/error.png' %} style="height: 90px;width:90px">    HTTP 400 Error</h1>
+<p style="font-size: 30px;margin-left: 100px;color: blue;font-weight: bold;">Submitted Url:&nbsp;<span style="color: black;" >  {{target_url}}</span></p>
+<p style="color: red;margin-left: 100px;font-size: 25px;">The url <span style="color: black;">{{target_url}} </span> could not be resolved to an existing url.<br><br> We won't try to load it in the browser.</p>
+<div class="container" style="background-color:white;">
+    <p></p>
+
+</div>
+
+    </div>
+
+
+
+{% endblock %}

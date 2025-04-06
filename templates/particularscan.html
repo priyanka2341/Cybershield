@@ -1,0 +1,164 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+    body {
+        background-color:rgb(251, 236, 236);
+    }
+    .title-container {
+        display: flex;
+        margin-left: 280px;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+        background-color: black;
+    }
+
+    .btn-scan {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-scan:hover {
+        background-color: #e2b5b2;
+    }
+
+    .description {
+        color: white;
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .logo {
+        animation: pulse 2s infinite;
+    }
+    .loader {
+    border: 4px solid #f3f3f3; /* Light grey */
+    border-top: 4px solid #3498db; /* Blue */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: auto;
+    margin-top: 10px;
+    display: none; /* Initially hide loader */
+    }
+
+    @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+    }
+    
+</style>
+<div class="title-container">
+    <img class="logo img-fluid" src="{% static 'images/SHIELD.png' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 20px;" alt="CyberShield Logo">&nbsp;
+    <h1 class="mt-4" style="color: black;font-size: 60px;margin-left: 20px;">CYBERSHIELD</h1>
+</div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <div class="card p-4">
+                <div class="text-center mb-4">
+                    <center><img src={% static "images/portscan.png" %} style="width:80px;margin-top: 10px;"></center>
+                    <h2 style="text-align: center;font-weight: bold;margin-top: 17px;color:white">PARTICULAR PORT SCANNING</h2>
+                    <p class="description text-light">CyberShield is your ultimate protector against Open ports. Just type in any URL and let CyberShield do the rest!</p>
+                </div>
+                <form action="" method="post" id="myForm">
+                    {% csrf_token %}
+                    <p>{{msg}}</p>
+                    <label for="ip_address" class="text-light">IP Address<span style="color: red;">*</span></label>
+                    <input type="text" id="ip_address" name="target" placeholder="Enter IP address" class="form-control" pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$" title="eg: 23.227.38.32" required>
+                    <label for="prt" class="text-light">Port<span style="color: red;">*</span></label><br>
+                    <input type="text" id="prt" name="prt" required class="form-control" placeholder="eg: 20">
+                    <br>
+                    <input type="checkbox" required><span style="color: white;"> I am authorised to scan the ports for this website.</span>
+                    <button type="submit" class="btn btn-scan btn-block form-control mt-3">Scan Now</button>
+                </form>
+                
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card m-4 bg-light">
+                <div class="card-body text-dark box-shadow">
+                <h4 style="color:rgb(40, 54, 18)">WHAT IS PARTICULAR PORT SCANNING?</h4>
+                <p style="font-size: 18px;font-family: 'Times New Roman', Times, serif;">
+                Particular port scanning refers to the practice of scanning for a specific set of ports or 
+                a single port on a target system. Instead of scanning all possible ports (which range from 
+                1 to 65,535), particular port scanning focuses on a predefined subset of ports based on the 
+                requirements of the scan.
+                </p>
+                </div>
+            </div>
+        <div class="card m-4 p-3 bg-light box-shadow" style="height:33%;">
+        <h4 id="wait" style="display:none">Please wait while we load results</h4>
+        <div class="loader" id="loader"></div>
+        {% for i in results %}
+        {% for k in i%}
+        <div class="row">
+            <h5><i class="icofont-arrow-right icofont-1x"></i>SCAN SUMMARY</h5>
+            <div class="col-5">
+                <h6>Target: {{target}}</h6>
+            </div>
+            <div class="col-7">
+                <h6 id="load-time"></h6>
+            </div>
+        </div>
+        <div class="row">
+            <h5><i class="icofont-arrow-right icofont-1x"></i>OUTPUT</h5>
+            <h6 style="color: rgb(0, 0, 0);width: 70%">{{k.0}} : {{k.1}}</h6>
+            <center><a type="button" class="btn btn-success" href="{% url 'particularscan' %}" style="text-decoration: none;">SCAN ANOTHER<img src="{% static 'images/rescan.png' %}" style="border-radius: 50%;width:30px;height:30px"></a>
+            </center>
+        </div>
+        </div>     
+        {% endfor %}
+        {% endfor %}
+        </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent form submission
+    
+      var loader = document.getElementById("loader");
+      loader.style.display= "block"; // Show loader
+      var plwait = document.getElementById("wait");
+      wait.style.display= "block";
+      document.getElementById("myForm").submit();
+      // Simulate async action (e.g., AJAX request)
+      setTimeout(function() {
+        // Hide loader after some delay (you can replace this with actual async action)
+        loader.style.display = "none";
+        wait.style.display= "none"
+        // Here you can proceed with form submission or any other action
+      }, 20000); // Change the delay as needed
+    });
+</script>
+<script>
+    // Measure page load time
+    window.onload = function() {
+        var loadTime = ((window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart)/1000).toFixed(2);
+
+        // Display the load time on the page
+        var loadTimeDisplay = document.getElementById('load-time');
+        loadTimeDisplay.textContent = 'Scan duration: ' + loadTime + 'seconds';
+    };
+</script>
+
+{% endblock %}

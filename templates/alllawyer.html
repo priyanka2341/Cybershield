@@ -1,0 +1,54 @@
+{% extends 'base.html'%}
+{% block content %}
+{% load static %}
+<body style="background-color:rgb(251, 236, 236);">
+<div class="container"><br><br>
+<div class="row ms-3">
+  <h1 style="font-weight:bold;text-align:center;font-size:50px;margin-bottom: 70px;">OUR EXPERT LAWYERS</h1>
+    {% for i in data %}
+<div class="col-4  ">
+    <div class="card ms-3" style="width: 18rem;">                          
+        {% if i.image %}
+        <img src="{{i.image.url}}" class="card-img-top" alt="..." style="height:18rem">
+        {% endif %}
+        <div class="card-body" style="background-color: rgb(51, 49, 49);">
+          <h5 class="card-title" style="color:rgb(71, 178, 221);"><center>{{i.name}}</center></h5>                             
+          <p class="card-text" style="color: white;">{{i.info}}</p>
+          <a type="button" data-bs-toggle="modal" data-bs-target="#staticBackdrop{{i.id}}" style="color:white"><i class="icofont-caret-right"></i>READ MORE</a>
+          <!--<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop{{i.id}}">
+            READ MORE
+          </button>-->
+          <div class="modal fade" id="staticBackdrop{{i.id}}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h1 class="modal-title fs-5" id="staticBackdropLabel">{{i.name}}</h1>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <center>
+                  <img src="{{i.image.url}}" class="p-3" alt="..." style="width=60vh;height:35vh">
+                  </center>
+                  <ul type="none">
+                    <li style="color:rgb(107, 146, 182);"><span style="font-weight: bold;color:rgb(71, 178, 221);">{{'CONTACT NO.:'}}</span> {{i.contact}}</li>
+                    <li style="color:rgb(107, 146, 182);" ><span style="font-weight: bold;color:rgb(71, 178, 221);">{{'ADDRESS:'}}</span>{{i.address}}</li>
+                
+                    <li style="color:rgb(107, 146, 182);"><span style="font-weight: bold;color:rgb(71, 178, 221);">{{'EXPERIENCE:'}}</span>{{i.experience}}</li>
+                    <li style="color:rgb(107, 146, 182);"><span style="font-weight: bold;color:rgb(71, 178, 221);">{{'FIRM:'}}</span>{{i.firm}}</li>
+                    <li style="color:rgb(107, 146, 182);"><span style="font-weight: bold;color:rgb(71, 178, 221);">{{'EMAIL:'}}</span>{{i.email}}</li>
+                    <li style="color:rgb(107, 146, 182);"><span style="font-weight: bold;color:rgb(71, 178, 221);">{{'LOCATION:'}}</span>{{i.map1}}</li>
+                  </ul>
+      
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+</div></div><br><br>
+</div>
+{% endfor%}
+</div>
+</div>
+{% endblock %}

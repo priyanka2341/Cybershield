@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    /* Adjusted styles for news page layout */
+    body{
+      background-color:rgb(251, 236, 236);
+      }
+    .backing {
+        width: 100%;
+        height: 50px; /* Increased height for better visibility */
+        background-color: #101010; /* Dark background for news header */
+        overflow: hidden;
+        position: relative;
+        margin-top: 23px; /* Reduced margin for better alignment */
+        padding-top: 10px; /* Added padding for better spacing */
+        text-align: center; /* Center align text */
+        margin-bottom: 40px; /* Increased margin bottom for more space */
+    }
+
+    .moving-text {
+        position: absolute;
+        white-space: nowrap;
+        animation: horizontally 10s linear infinite;
+        position: absolute;
+        right: 0;
+        color: #fff; /* White color for text */
+        font-family: Arial, sans-serif; /* Sans-serif font for better readability */
+        font-size: 24px; /* Reduced font size for better fit */
+    }
+    
+    @keyframes horizontally {
+        0% {
+            transform: translateX(100%);
+        }
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+
+    .news-cont {
+        margin-top: 40px; 
+        width:300%;/* Increased margin top for more space */
+    }
+
+    .news-card {
+        background-color: #fff; /* White background for news cards */
+        border-radius: 8px; /* Added border radius for rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Added box shadow for depth */
+        margin-bottom: 20px; /* Increased margin for better separation */
+        padding: 15px; /* Added padding for better spacing */
+    }
+
+    .news-title {
+        font-size: 20px; /* Reduced font size for title */
+        font-weight: bold; /* Added bold font weight for emphasis */
+        color: #333; /* Dark color for title */
+        margin-bottom: 10px; /* Increased margin for better separation */
+    }
+
+    .news-description {
+        font-size: 16px; /* Reduced font size for description */
+        color: #666; /* Slightly darker color for description */
+        margin-bottom: 10px; /* Increased margin for better separation */
+    }
+
+    .news-date {
+        font-size: 14px; /* Reduced font size for date */
+        color: #999; /* Lighter color for date */
+    } 
+</style>
+<body >
+    <div class="backing">
+        <h1 class="moving-text"><img src="{% static 'images/new2.png' %}"  style="width: 40px;height:30px;">&nbsp;&nbsp;LATEST NEWS YOU SHOULD KNOW ABOUT&nbsp;&nbsp;<img src="{% static 'images/new2.png' %}"  style="width: 40px;height:30px;"></h1>
+    </div>
+    
+    <div class="container news-cont">
+       
+        <div class="row">
+   
+            {% for i in data %}
+            <div class="col-md-6">
+                <div class="news-card" >
+                    {% if i.image %}
+                    <img src="{{ i.image.url }}" class="card-img-top" alt="News Image" style="max-height: 250px; object-fit: cover; border-radius: 8px;">
+                    {% endif %}
+                    <div class="news-content">
+                        <h2 class="news-title">{{ i.title }}</h2>
+                        <p class="news-description">{{ i.description }}</p>
+                        <p class="news-date">{{ i.date }} <a href="https://thehackernews.com/"><img src="{% static 'images/new5.png' %}"  style="width: 100px;height:70px;"></a>
+                        <a href="https://youtu.be/uAHFNuDlcRw?si=w2X7MVe_EUsUCud9" ><img src="{% static 'images/utube.webp' %}"  style="width: 100px;height:90px;margin-left: -35px;"></a>  
+                        <a href="https://www.facebook.com/Hackingtutorialsandnews/" ><img src="{% static 'images/fb.png' %}"  style="width: 50px;height:40px;margin-left: -10px;"></a>     
+                        </p>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+    body{
+        background-color: rgb(251, 236, 236);
+    }
+    .title-container {
+        display: flex;
+        margin-left: 280px;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+        background-color: black;
+    }
+
+    .btn-scan {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-scan:hover {
+        background-color: #e2b5b2;
+    }
+
+    .description {
+        color: white;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .logo {
+        animation: pulse 2s infinite;
+    }
+    
+</style>
+<div class="title-container">
+    <img class="logo img-fluid" src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 20px;" alt="CyberShield Logo">&nbsp;
+    <h1 class="mt-4" style="color: black;font-size: 60px;margin-left: 20px;">CYBERSHIELD</h1>
+</div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <div class="card p-4">
+                <div class="text-center mb-4">
+                    <center><img src={% static "images/phish.webp" %} style="width:75%;margin-top: -16px;"></center>
+                    <h1 style="text-align: center;font-weight: bold;margin-top: 18px;color:white">PHISHING WEBSITE SCANNING</h1>
+                    <p class="description text-light">CyberShield is your ultimate protector against phishing scams. Just type in any URL and let CyberShield do the rest!</p>
+                </div>
+                <form action="" method="POST" id="myForm">
+                    {% csrf_token %}
+                    <p class="text-danger">{{ msg }}</p>
+                    <div class="form-group" style="margin-top: -37px;">
+                        <label for="url" style="color: white;"><b>Type Any URL</b></label>
+                        <input type="url" class="form-control" name="target" style="width:100%;" placeholder="https://example.com">
+                    </div>
+                    <button type="submit" class="btn btn-scan btn-block form-control mt-3">Scan Now</button>
+                </form>
+                
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card ms-4 me-4 bg-light" >
+                <div class="card-body text-dark box-shadow" style="padding-top: 10px;">
+                <h4 style="color:rgb(40, 54, 18)">WHAT IS PHISHING?</h4>
+                <p style="font-size: 18px;font-family: 'Times New Roman', Times, serif;text-align: justify;">
+                    Phishing is a type of cyber attack where malicious actors attempt to trick individuals into divulging sensitive information,
+                      such as usernames, passwords, credit card numbers, or other personal data. This is typically done through deceptive emails, text messages, 
+                    or other forms of communication that appear to be from legitimate sources, such as banks, government agencies, or reputable companies.
+                </p>
+                </div>
+            </div>
+        {% if result %}
+        <div class="card m-4  bg-light box-shadow">
+        <div class="row" style="margin-right: 13px;">
+            <h3 style="background-color: black;color: rgb(236, 222, 222);text-align: center;margin-left: 13px;"><i class="icofont-arrow-right icofont-1x"></i>SCAN RESULT</h3>
+                <h4  style="margin-left: 20px;">Target URL:<br><span style="font-size: 17px;color: blue;"> {{target}} </span></h4>
+                <h5 style="margin-left: 20px;">OUTPUT:</h5>
+                <h6 style="color: rgb(0, 0, 0);font-size: 19px;color: blue;margin-left: 20px">{{result}}</h6>
+                <center><a type="button" class="btn btn-success" href="{% url 'phishinglist' %}" style="text-decoration: none;top: 25%; right: 3%;position:absolute">SCAN ANOTHER<img src="{% static 'images/rescan.png' %}" style="border-radius: 50%;width:30px;height:30px"></a>
+                </center>
+        </div>
+        </div>
+        {% endif %}
+            
+            
+        </div>     
+        </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

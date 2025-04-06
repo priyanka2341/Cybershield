@@ -1,0 +1,83 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+
+    <style>
+        body {
+            background-color: rgb(251, 236, 236);
+        }
+        .title-container {
+            display: flex;
+            margin-left: 200px;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+            background-color: black;
+        }
+
+        .btn-scan {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-scan:hover {
+            background-color: #e2b5b2;
+        }
+
+        .description {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .logo {
+            animation: pulse 2s infinite;
+        }        
+
+    </style>
+</head>
+<body>
+    <div class="title-container">
+        <img class="logo img-fluid" src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 20px;" alt="CyberShield Logo">&nbsp;
+            <h1 class="mt-4" style="color: black;font-size: 70px;margin-left: 14px;">CYBERSHIELD</h1>
+    </div><br>
+    <div class="container mt-3">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4" style="width: 130%;margin-left: -150px;">
+                    <div class="text-center mb-1">
+                        <img src={% static "images/server.png" %} style="width:60px;margin-left: 20px;margin-top: 10px;">&nbsp;&nbsp;
+                        <h1 style="text-align: center;font-weight: bold;margin-top: 17px;color: white;font-size: 50px;">IP ADDRESS SCANNING</h1><br>
+                        <p class="description">IP address scanning is a fundamental practice in network security that involves probing and analyzing IP addresses for various purposes. CyberShield is your ultimate protector against open ports. Just enter the IP address and let CyberShield do the rest!</p>
+                    </div>
+                    <form action="" method="POST">
+                        {% csrf_token %}
+                        <p class="text-danger">{{ msg }}</p>
+                        <div class="form-group">
+                            <label for="number" style="color: white;font-size: 20px;"><b>Enter IP Address</b><span style="color:red">*</span></label>
+                            <input type="text" class="form-control" name="ip" style="width:100%;" pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$" title="e.g., 192.168.1.1" placeholder="e.g., 192.168.1.1">
+                        </div>
+                        <button type="submit" class="btn btn-scan btn-block form-control mt-3">Scan IP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

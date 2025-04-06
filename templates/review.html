@@ -1,0 +1,59 @@
+{% extends 'sidebar.html'%}
+{% block content%}
+{% load static%}
+<!doctype html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="{% static 'icofont/icofont.min.css' %}">
+</head>
+<body style="background-color: rgb(255, 255, 255);">
+    <div class="row mt-5 mb-4">
+        <div class="col-1"></div>
+
+        <!--first side with review form-->
+        <div class="col-5 p-4">
+            <h1 style="color:rgb(0, 0, 0)">WEBSITE REVIEW</h1>
+            <p>Use the form below to send us your reviews or report any problems you experienced finding information on our website.</p>
+            <form class="form-control mt-5" action="" method="POST">
+                {% csrf_token %}
+                <p>{{msg}}</p>
+                <h6 style="color:grey">* indicates required field</h6>
+                <label for="Title"><b>Title<span style="color:red">*</span></b></label>
+                <input class="form-control mt-2 mb-3" type="text" name="tt">
+                <label for="Detail"><b>Detail<span style="color:red">*</span></b></label>
+                <textarea class="form-control mb-2" rows="6" name="dt"></textarea>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+
+        <!--second side with cards-->
+        <div class="col-4" style="border-left:2px solid grey;">
+            <center><div class="col-4 p-2"><img class="img-fluid" src={% static "images/shield.png.jpg" %} style="border-radius:100vh;"></div></center>
+            <center>
+                <div class="card m-3 bg-dark-subtle text-dark" style="width: 18rem;"> 
+                <i class="icofont-support icofont-4x mt-3"></i>
+                <div class="card-body">
+                  <h5 class="card-title">Need Support?</h5>
+                  <a href="{% url 'helpnsup'%}" class="btn btn-primary">Support Site</a>
+                </div>
+              </div>
+            </center>
+            <center>
+              <div class="card m-3 bg-dark-subtle text-dark" style="width: 18rem;">
+                <i class="icofont-ui-contact-list icofont-3x mt-3"></i>
+                <div class="card-body">
+                  <h5 class="card-title">Trying to contact us?</h5>
+                  <a href="{% url 'cont'%}" class="btn btn-primary">Contact Site</a>
+                </div>
+              </div>
+            </center>
+        </div>
+        <div class="col-2"></div>
+    </div>
+
+{% endblock %}

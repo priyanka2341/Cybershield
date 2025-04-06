@@ -1,0 +1,120 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+  table {
+      border-collapse: collapse;
+      width: 100%;
+  }
+  th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: left;
+  }
+</style>
+<body style="background-color: rgb(251, 236, 236);">
+<center><h1 style="color:rgb(251, 236, 236);background-color: black;margin-right: 90px;margin-left: -10px;" class="mt-3">URL SCANNING RESULT</h1></center><br><br>
+<div class="row   rounded shadow" style="background-color:black;width:94%;height: 90%;">
+<div class="col-3 pt-3">
+  <img src="{% static 'images/URL.png' %}" alt="" height="150px" width="220px"><br><br><br>
+  <h6 style="color: white;">First Submission Date:<br><span style="color: green;">{{fd}} </span></h6>
+  <h6 style="color: white;">Last Analysis Date:<br><span style="color: green;"> {{lad}} </span></h6>
+  <h6 style="color: white;">Status:<br><span style="color: green;">  {{code_status}}</span></h6>
+</div>
+<div class="col-5 pt-3 ps-3" style="background-color: rgb(218, 209, 209)">
+  <center>
+<h4 style="color: blue;font-size: 30px;";>{{submittedurl}}</h4><br>
+<h5 style="color:green;font-weight: bold;">SUMMARY:</h5>
+<div>{{tt}}</div>
+<br>
+<div><b>Submitted URL:</b> {{submittedurl}}
+<br>
+<b>Effective URL:</b> {{Effectiveurl}}</div><br><br>
+<!-- Display "Safe" word if safe_word is not empty -->
+{% if safe_word %}
+<div style="text-align: center;margin-left: 40px;margin-right: 40px;">
+  <h4 style="color: white;background-color:green;">{{ safe_word }}</h4>
+</div>
+{% endif %}
+  </center>
+</div>
+<div class="col-4" style="border-left: 1px solid black;">
+<h4 style="color:green;text-align: center;background-color: rgb(218, 209, 209);padding:10px;margin-top: 8px;font-weight: bold;">STATISTICS</h4>
+<center>
+  <table style="border: 2px solid white; border-collapse: collapse;margin-top:20px;">
+    <tr style="border: 2px solid white;color: white;">
+      <th style="color: blue;">Content Report</th>
+      <th style="color: blue;">No of Reports</th>
+    </tr>
+    {% for key, value in lst.items %}
+    <tr style="border: 2px solid white;">
+      <td style="color: white;">{{ key }}</td>
+      <td style="color: white;">{{ value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</center>
+</div>
+</div>
+<div class="card p-5 " style="position:absolute;left:25%;width:70%;background-color:rgb(118, 117, 117);margin-top: 140px;">
+  <p style="font-size:30px;text-align: center;color: white;">ANTIVIRUS AND THEIR RESULTS 
+      <span style="color:red;font-size:20px">(Number Of Results: {{l|length}})</span>
+  </p>
+  <div>
+      <table id="antivirusTable">
+          <tr style="background-color: black;color: white;">
+              <th>Antivirus</th>
+              <th>Method</th>
+              <th>Engine</th>
+              <th>Category</th>
+              <th>Result</th>
+          </tr>
+          {% for key, value in l.items %} 
+          <tr style="background-color: rgb(218, 209, 209);color:black;">
+              <td>{{key}}</td>
+              {% for key, value in value.items %}
+              <td>{{value}}</td>
+              {% endfor %}
+          </tr>
+          {% endfor %}
+      </table>
+      <div style="text-align: right;">
+          <button class="btn" id="readMoreBtn" onclick="showMoreRows()" style="align-self:flex-end;color: white;"> Read More &gt;</button>
+          <button class="btn" id="readLessBtn" onclick="showLessRows()" style="display: none;color:white">Read Less</button>
+      </div>
+  </div> 
+</div>
+
+<script>
+  function showMoreRows() {
+      var table = document.getElementById("antivirusTable");
+      var rows = table.rows;
+      for (var i = 20; i < rows.length; i++) { // Start from the 11th row (index 10)
+          rows[i].style.display = ""; // Show the rows
+      }
+      document.getElementById("readMoreBtn").style.display = "none"; // Hide the "Read More" button
+      document.getElementById("readLessBtn").style.display = ""; // Show the "Read Less" button
+  }
+  
+  function showLessRows() {
+      var table = document.getElementById("antivirusTable");
+      var rows = table.rows;
+      for (var i = 20; i < rows.length; i++) { // Start from the 11th row (index 10)
+          rows[i].style.display = "none"; // Hide the rows
+      }
+      document.getElementById("readMoreBtn").style.display = ""; // Show the "Read More" button
+      document.getElementById("readLessBtn").style.display = "none"; // Hide the "Read Less" button
+  }
+  
+  document.addEventListener("DOMContentLoaded", function () {
+      var table = document.getElementById("antivirusTable");
+      var rows = table.rows;
+      for (var i = 20; i < rows.length; i++) { // Start from the 11th row (index 10)
+          rows[i].style.display = "none"; // Initially hide rows beyond the 10th row
+      }
+  });
+</script>
+
+
+
+{% endblock %}

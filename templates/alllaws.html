@@ -1,0 +1,47 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER SECURITY LAWS</title>
+    <link rel="stylesheet" href="{%static 'css/bootstrap.min.css' %}">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>   
+    .centered {
+        position: absolute;top: 60%;
+        left: 70%;transform: translate(-50%, -50%);
+        font-size: 400%;  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color:rgb(251, 236, 236); font-weight: bold;}
+       
+</style>
+</head>
+<body style="background-color:rgb(251, 236, 236);" >
+<img src="{% static 'images/claws.jpg' %}" style="height: 450px;width:100%;margin-bottom: 90px;">
+<div class="centered">CYBER SECURITY LAWS</div>
+<div style="margin-left:80px">
+{% for i in data %}
+<div class="row" style="margin-top: 30px;">
+<div  class="col-1 mt-2">
+    <img src={% static "images/logo-cyber-security.png" %} style="height: 100px;width:100px;">
+</div>    
+<div class="col-8" style="background-color:rgb(251, 236, 236);padding-top: 20px;box-shadow: 0px 0px 8px 4px rgb(119, 183, 236);"> 
+    <h1 style="font-weight: bold;font-size:30px; "><span style="color:rgb(18, 79, 140);">{{'LAW:'}}</span> {{i.name}}</h1>
+        <p style="font-size: 22px ;">{{i.description}}</p>
+    </div>
+<div class="col-3">
+    {% if i.image %}
+<img src="{{i.image.url}}" alt="..." style="width: 60%; height: 100%; box-shadow: 0px 0px 8px 5px rgb(119, 183, 236);">
+                {% endif %}
+            </div>
+</div><br><br><br><br>
+{% endfor %}
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+ {% endblock %}   
+</body>
+</html>
+                                    

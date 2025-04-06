@@ -1,0 +1,184 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <STYLE>
+        .shape {
+        position: absolute;
+        background-color:#dad1d1;
+    }
+
+        .rectangle {
+        width: 1000vh;
+        height: 300px;
+        background-color:rgb(12, 12, 57) ;
+    }
+    
+    </STYLE>
+</head>
+<body style="background-color: rgb(251, 236, 236);">
+    <center><p style="color:rgb(38, 104, 107);font-size: 40px;"><b>ABOUT US</b></p></center>
+    </div>
+
+<div class="row p-5" style="background-color: black">
+    <div class="col-1"></div>
+    <div class="col-4">
+        <center><img src="{% static 'images/cybersecurity.webp' %}" style="width:500px;height:300px" data-aos="fade-up-right" data-aos-duration="2000"></center>
+    </div>
+    <div class="col-6 ps-5"> 
+    <p data-aos="fade-up-left" style="text-align: justify;font-size: 20px;color:white;" data-aos-duration="2000">     
+    Welcome to CyberShield,<span style="color:yellow">where safeguarding your digital world</span> is our top priority. 
+    As a leading force in the realm of cybersecurity, we are dedicated to providing <span style="color:red">unparalleled protection</span>, 
+    <span style="color:hotpink">cutting-edge solutions</span>, and <span style="color:lightskyblue">peace of mind for individuals</span>, businesses, 
+    and organizations alike.
+    <br>
+    <br>
+    At CyberShield, we understand the ever-evolving landscape of online threats and the 
+    critical need for robust defenses. Our team of seasoned experts brings together a wealth of experience, expertise,
+    and a relentless commitment to staying ahead of cyber adversaries.
+    <br></p>    
+    </div>
+    <div class="col-1"></div>
+</div>
+<div class="row m-5 p-5">
+    <h3 style="color:blue;text-align: center;">OUR SERVICES</h3>
+    <div class="col-4">
+    <center>
+    <div class="card bg-dark rounded mt-4 text-light" style="width: 25rem;" data-aos="fade-up-right" data-aos-duration="2000">
+        <div class="card-body">
+        <img src="{% static 'images/filescanning-bg.png' %}" class="m-0" style="width:8rem"> 
+          <h3 class="card-title">Suspicious File Scanning</h3>
+          <p class="card-text" style="text-align: justify;">Scanning for suspicious files is a crucial aspect of cybersecurity aimed at 
+            identifying potentially harmful or malicious files within a system or network.This method involves scanning 
+            files for known signatures or patterns associated with malware or suspicious activity. 
+        </p>
+        </div>
+      </div> 
+    </center>     
+    </div>
+
+    <div class="col-4">
+    <center>
+    <div class="card rounded" style="width: 25rem;background-color: rgb(89, 98, 223);" data-aos="fade-up" data-aos-duration="2000">
+    <div class="card-body">
+        <img src="{% static 'images/sectips-bg.png' %}" class="m-0" style="width:8rem">
+        <h3 class="card-title" style="color:white">Port Scanning</h3>
+        <p class="card-text text-light" style="text-align: justify;">Port scanning is a technique used to discover open ports and services running on a target 
+            computer or network. 
+            Ports are virtual endpoints used by network protocols to enable communication between devices.</p>
+    </div>
+    </div> 
+    </center>     
+    </div>
+
+    <div class="col-4">
+    <center>
+    <div class="card bg-dark rounded mt-4 text-light" style="width: 25rem;" data-aos="fade-up-left" data-aos-duration="2000">
+    <div class="card-body">
+        <img src="{% static 'images/urlscan-bg.png' %}" class="m-0" style="width:8rem"> 
+        <h3 class="card-title">Suspicious URL Scanning</h3>
+        <p class="card-text" style="text-align: justify;">Checking for suspicious URLs is a critical part of cybersecurity, 
+            aimed at identifying and mitigating potential threats associated with malicious or deceptive URLs
+            Analyzing the reputation of the domain associated with a URL can provide valuable insights into its trustworthiness. </p>
+    </div>
+    </div>
+    </center>      
+    </div>
+</div>
+<div class="row mt-4 pt-3 p-5" style="border-top: 2px solid white;background-color: black">
+    <div class="col-1"></div>
+    <div class="col-5 text-light ">
+        <h1 style="text-align: center;"><b>OUR MISSION</b></h1>
+        <p style="text-align: justify;font-size: 20px;" class="pt-3">
+            our mission is to empower individuals and organizations to navigate the digital 
+            landscape with confidence and resilience. We are committed to fostering a secure 
+            online environment by providing cutting-edge web security solutions that go beyond protection — 
+            they instill trust.
+        </p>
+    </div>
+    <div class="col-5">
+        <center><img src="{% static 'images/mission.png'%}"></center>
+    </div>
+    <div class="col-1"></div>
+</div>
+<div class="row p-5">
+    <div class="col-1"></div>
+    <div class="col-5">
+        <h1 class="pt-3" style="text-align: center;"><b>OUR VISION</b></h1>
+        <p style="text-align: justify;font-size: 20px;">
+            we envision a world where individuals and businesses navigate the digital landscape with confidence, 
+            free from the fear of cyber threats. Our vision is to be a beacon of trust and innovation, setting the
+             standard for web security and empowering our clients to thrive in a secure online environment.
+        </p>
+    </div>
+    <div class="col-5 p-5">
+        <ul style="font-size:30px">
+            <li data-aos="fade-left">A Secure Digital Future</li>
+            <li data-aos="fade-left">Empowering Digital Confidence</li>
+            <li data-aos="fade-left">Collaborative Resilience</li>
+            <li data-aos="fade-left">Pioneering Solutions</li>
+        </ul>
+    </div>
+    <div class="col-1"></div>
+</div>
+<div class="row text-light" style="background-color:#b9a5a5;">
+    <H1 style="color:rgb(38, 104, 107)" class="pt-3"><center>KEY PILLARS</center></H1>
+    <div data-aos="fade-left" data-aos-duration="1000" class="card m-5 " style="width: 18rem;height:280px;background: linear-gradient(109.6deg, #2a093a 1.2%, rgb(111, 60, 77) 91.2%);color: rgb(252, 217, 223); overflow-y:hidden; overflow-x: hidden;">
+        <center><img src="{% static 'images/indt.jpg'%}" class="card-img-top pt-1" alt="" style="height:12rem; object-fit:cover;"></center>                
+        <div class="card-body">
+          <center><h4 class="card-title">Innovation and Technology</h4></center>
+    </div>
+    </div>
+    <div data-aos="fade-left" data-aos-duration="1500" class="card m-5 " style="width: 18rem;height:280px;background: linear-gradient(109.6deg, #2a093a 1.2%, rgb(111, 60, 77) 91.2%);color: rgb(252, 217, 223); overflow-y:hidden; overflow-x: hidden;">
+        <center><img src="{% static 'images/pdef.jpeg'%}" class="card-img-top pt-1" alt="" style="height:12rem; object-fit:cover;"></center>                
+        <div class="card-body">
+          <center><h4 class="card-title">Proactive Defense</h4></center>
+    </div>
+    </div>
+    <div data-aos="fade-left" data-aos-duration="2000" data-aos="fade-left" duration="1000"class="card m-5 " style="width: 18rem;height:280px;background: linear-gradient(109.6deg, #2a093a 1.2%, rgb(111, 60, 77) 91.2%);color: rgb(252, 217, 223); overflow-y:hidden; overflow-x: hidden;">
+        <center><img src="{% static 'images/tt.jpeg'%}" class="card-img-top pt-1" alt="" style="height:12rem; object-fit:cover;"></center>                
+        <div class="card-body">
+          <center><h4 class="card-title">Transparency and Trust</h4></center>
+    </div>
+    </div>
+    <div data-aos="fade-left" data-aos-duration="2500" class="card m-5 " style="width: 18rem;height:280px;background: linear-gradient(109.6deg, #2a093a 1.2%, rgb(111, 60, 77) 91.2%);color: rgb(252, 217, 223); overflow-y:hidden; overflow-x: hidden;">
+        <center><img src="{% static 'images/cl.png'%}" class="card-img-top pt-1" alt="" style="height:12rem; object-fit:cover;"></center>                
+        <div class="card-body">
+          <center><h4 class="card-title">Continuous Learning and Improvement</h4></center>
+    </div>
+    </div>
+</div>
+<div class="row">
+<h1 style="color:rgb(38, 104, 107);text-align: center;" class="p-5"><span style="border-bottom:2px solid rgb(38, 104, 107);">OUR T</span>EAM</h1>
+<div class="col-2"></div>
+<div class="col-4 mb-5">
+    <center><img src="{% static 'images/garima.jpg' %}" width="200rem" height="350rem" class="rounded" style="box-shadow:15px 15px 3px #b4abab">
+    <h3 class="pt-4">Garima</h3>
+    <h4>Co-Founder</h4>
+    </center>
+</div>
+<div class="col-4">
+    <center><img src="{% static 'images/priyanka.jpg' %}" width="200rem" height="350rem" class="rounded" style="box-shadow:15px 15px 3px #b4abab">
+        <h3 class="pt-4">Priyanka</h3>
+        <h4>Co-Founder</h4>
+        </center>
+</div>
+<div class="col-2"></div>
+</div>
+<div class="row p-4" style="background-color: rgb(134, 132, 132);">
+    <h1 style="color:#dad1d1"><b>Join Us in the Fight Against Cybercrime</b></h1>
+    <p style="text-align: justify;font-size: 20px;">Together, let's build a secure digital future. 
+        Whether you are a small business, enterprise, or an individual user, CyberShield is 
+        here to be your trusted partner in web security.
+        <br>
+        Contact us today to fortify your online presence and stay one step ahead of cyber threats.
+    </p>
+</div>
+<br>
+</div>
+ {% endblock %}

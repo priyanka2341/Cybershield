@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'icofont/icofont.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        .a3{box-shadow: 2px 2px 2px 0px grey;}
+        .a3:hover{}
+        a.a4{padding-top: 4px; padding-bottom: 4px;padding-left: 20px;text-decoration: none;font-size: 20px;border-top: 2px solid black;}
+        a.a4:hover{padding-bottom:6px;padding-top: 2px;}
+        a.a4:active{background-color: rgb(231, 221, 221);}
+    </style>
+</head>
+<body style="background-color: rgb(237, 230, 230);">
+    <div class="row mt-2 ms-2 me-2">
+        <div class="col-8">
+        <a href="{% url 'allalert' %}" style="text-decoration: none;"><i class=" a3 icofont-arrow-left icofont-2x text-primary" style="background-color:#ffffff;border-radius: 50%;border:2px solid blue"></i></a>
+            <center><p style="color:#000000; font-size:50px;" data-aos="fade-up" data-aos-duration="2500">What is {{ i.name }} ?</p></center>
+            <div class="card p-0" style="width: 60rem;background-color: rgb(0, 0, 0);color: white;">
+                <div class="card-body rounded">
+                        <p style="text-align: justify;">{{ i.description|linebreaks|safe }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-4 m-0 ">
+        {% if i.image %}
+            <img src="{{ i.image.url }}" class="card-img-top" alt="..." style="border: 2px solid black;box-shadow: inset;margin-right:5px;width:100%">
+        {% endif %}
+        </div>
+    </div>
+ <div class="row m-2 p-3" style="border: 1px solid grey;background-color: white;">
+            <h3>Infection Mechanism:</h3>
+            <p style="text-align: justify;">{{ i.infection_mechanism|linebreaks|safe }}</p>
+            <h3>Indicator of Compromise:</h3>
+            <p style="text-align: justify;">{{ i.indicator_of_compromise|safe }}</p>
+           <!-- <u><h3>Recommendation:</h3></u>
+            <p style="text-align: justify;">{{ i.recommendations|linebreaks|safe }}</p>-->
+    <h3>Recommendation:</h3>
+    <p style="text-align: justify;">{{ i.recommendations|linebreaks|safe }}</p>
+    <h3>Reference:</h3>
+    <p style="text-align: justify;">{{ i.references|linebreaks|safe }}</p>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+    body {
+        background-color: rgb(251, 236, 236);
+    }
+
+    .title-container {
+        display: flex;
+        margin-left: 200px; /* Adjusted left margin */
+    }
+
+    .card-container {
+        display: flex; /* Display flex to align divs in one line */
+        margin-top: 20px; /* Added margin to match the card */
+    }
+
+    .card {
+        flex: 1; /* Equal width for both divs */
+        margin-right: 100px; /* Added margin between the divs */
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+        background-color: black;
+        width: 70%; /* Adjusted width */
+    }
+
+    .btn-scan {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-scan:hover {
+        background-color: #e2b5b2;
+    }
+
+    .description {
+        color: white;
+        font-size: 24px;
+        margin-bottom: 20px;
+        font-family: latin;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .logo {
+        animation: pulse 2s infinite;
+    }
+</style>
+<div class="title-container">
+    <img class="logo img-fluid" src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 20px;" alt="CyberShield Logo">&nbsp;
+    <h1 class="mt-4" style="color: black;font-size: 70px;margin-left: 20px;">CYBERSHIELD</h1>
+</div><br>
+<div class="row " >
+    <div class="col-md-6" style="width: 70%;margin-left: 150px;">
+        <div class="card-container">
+            <div class="card p-4">
+                <div class="text-center mb-4">
+                    <img src={% static "images/new2.png" %} style="width:80px;margin-left: 20px;margin-top: 10px;">&nbsp;&nbsp;
+                    <h1 style="text-align: center;font-weight: bold;margin-top: 17px;color:white;font-size: 50px;">URL SCANNING</h1><br>
+                    <p class="description">URL scanning  is a vital cybersecurity measure used to detect and analyze potentially malicious URLs.CyberShield is your ultimate protector against malicious URLs. Just type in any URL and let CyberShield do the rest!</p>
+                </div>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <p class="text-danger">{{ msg }}</p>
+                    <div class="form-group">
+                        <label for="url" style="color: white;font-size: 20px;"><b>Type Any URL</b><span style="color:red">*</span></label>
+                        <input type="url" class="form-control" name="urll" style="width:100%;" placeholder="https://example.com">
+                    </div>
+                    <button type="submit" class="btn btn-scan btn-block form-control mt-3">Scan Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

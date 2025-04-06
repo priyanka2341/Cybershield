@@ -1,0 +1,87 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+    <style>
+        body {
+            background-color: rgb(218, 209, 209);
+        }
+        .title-container {
+            display: flex;
+            margin-left: 200px;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+            background-color: black;
+        }
+
+        .btn-scan {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-scan:hover {
+            background-color: #e2b5b2;
+        }
+
+        .description {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 20px;
+            margin-top: -20px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .logo {
+            animation: pulse 2s infinite;
+        }        
+
+    </style>
+</head>
+<body style="background-color: rgb(251, 236, 236)">
+    <div class="title-container">
+        <img class="logo img-fluid" src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 5px;margin-left: 70px;" alt="CyberShield Logo">&nbsp;
+            <h1 class="mt-4" style="color: black;font-size: 60px;margin-left: 40px;">CYBERSHIELD</h1>
+    </div><br>
+<div class="container mt-1">
+<div class="row justify-content-center">
+    <div class="col-md-6">                                        
+        <div class="card p-4" style="width: 160%;margin-left: -200px;height: 98%;">
+            <div class="text-center mb-1">                        
+                <img src={% static "images/key-lock.webp" %} style="width:100px;margin-left: 20px;margin-top: 1px;">&nbsp;&nbsp;
+
+                <h1 style="text-align: center;font-weight: bold;margin-top: 6px;color: white;font-size: 50px;">TEXT DECRYPTION</h1><br>
+                <p class="description">Text decryption involves converting ciphertext back into its original plaintext form using the decryption key. Only authorized parties with the correct key can decipher the encrypted text and access the original information. CyberShield is your ultimate protector ,just enter the decryption key and let CyberShield do the rest!</p>
+                     </div>
+                    <form method="POST" action="{% url 'text_decryption' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="Message" class="p-1 fs-8" style="color: white;">Enter text to be decrypted:<span style="color: red;">*</span></label><br/>
+                            <textarea class="form-control" id="message" rows="4" cols="4" placeholder="Text to be decrypted" name="text">{{en_text}}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Message" class="p-1 fs-6" style="color: white;">Enter key to decrypt:<span style="color: red;">*</span></label><br/>
+                            <textarea class="form-control" id="message" rows="1" cols="4" placeholder="Dencryption key" name="key"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-scan  mt-3" style="margin-left: 370px;width: 220px;">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+            </div>
+        </body>
+        </html>
+        {% endblock %}

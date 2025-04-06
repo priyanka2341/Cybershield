@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<body style="background-color:rgb(218, 209, 209)">
+<h1 class="text-center p-2" style="background-color: black;color: white;margin-top: 20px;margin-bottom: 40px;"><img src="{% static 'images/new2.png' %}"  style="width: 50px;height:50px;">&nbsp;&nbsp;  LATEST   NEWS &nbsp;&nbsp;<img src="{% static 'images/new2.png' %}"  style="width: 50px;height:50px;"></h1>
+<div class="container-fluid">
+    <div class="container">
+        <div class="row"> <!-- Removed row-cols classes to allow manual control of columns -->
+            {% for i in k %}
+            {% if forloop.counter0|divisibleby:3 %} <!-- Check if current iteration is divisible by 3 -->
+            </div><div class="row" style="margin-bottom: 30px;margin-left: 30px;"> <!-- Close previous row and start a new one -->
+            {% endif %}
+            <div class="col-md-4 p-2"> <!-- Use col-md-4 to ensure 3 cards per row on medium devices -->
+                <div class="card h-100 border shadow">
+                    <img src="{{i.urlToImage}}" height="200px" class="card-img-top" alt="">
+                    <div class="card-body" style="height:250px">
+                        <h5 class="card-title">{{i.title|truncatewords:7}}</h5>
+                        <p class="card-text">{{i.content|truncatewords:28}}</p>
+                    </div>
+                    <div class="card-footer" style="border-top: none;background-color: rgb(247, 239, 239);">
+                        <a href="{{i.url}}" class="btn btn-primary" style="vertical-align: bottom;">click here</a>
+                        <a href="https://thehackernews.com/"><img src="{% static 'images/new5.png' %}"  style="width: 60px;height:50px;margin-bottom: -20px;"></a>
+                        <a href="https://youtu.be/uAHFNuDlcRw?si=w2X7MVe_EUsUCud9" ><img src="{% static 'images/utube.webp' %}"  style="width: 60px;height:70px;margin-left: -20px;margin-bottom: -20px;"></a>  
+                        <a href="https://www.facebook.com/Hackingtutorialsandnews/" ><img src="{% static 'images/fb.png' %}"  style="width: 30px;height:30px;margin-left: -5px;margin-bottom: -20px;"></a>     
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        background-color:rgb(251, 236, 236);
+    }
+    .title-container {
+        display: flex;
+        margin-left: 280px;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(17, 17, 17, 0.1);
+        background-color: black;
+    }
+/* hello */
+    .btn-scan {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-scan:hover {
+        background-color: #e2b5b2;
+    }
+
+    .description {
+        color: white;
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .logo {
+        animation: pulse 2s infinite;
+    }
+    
+</style>
+<div class="title-container">
+    <img class="logo img-fluid" src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%; height: 100px; width: 110px;margin-top: 20px;" alt="CyberShield Logo">&nbsp;
+    <h1 class="mt-4" style="color: black;font-size: 70px;margin-left: 20px;">CYBERSHIELD</h1>
+</div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <div class="text-center mb-4">
+                    <img src={% static "images/url-icon.png" %} style="width:80px;margin-left: 5px;margin-top: 10px;">&nbsp;&nbsp;
+                    <h2 style="text-align: center;font-weight: bold;margin-top: 17px;color:white;font-size: 45px;">BANNER GRABBING</h2>
+                    <p class="description text-light">Banner grabbing is a reconnaissance technique used by hackers and cybersecurity professionals to gather information about a target system. CyberShield helps you detect technology used to buid the sites</p>
+                </div>
+                <div class="form-container">
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <p style="border:2px solid rgb(110, 110, 206);text-align:justify;background-color:rgba(110, 110, 206, 0.622);color: #fff;">{{msg}}</p>
+                        <label for="ip_address" class="text-light">IP Address<span style="color: red;">*</span></label>
+                        <input type="text" id="ip_address" name="target_h" placeholder="Enter IP address" class="form-control" pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$" title="eg: 23.227.38.32" required>
+                        <button type="submit" class="btn btn-scan btn-block form-control mt-3">Scan Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

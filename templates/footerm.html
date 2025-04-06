@@ -1,0 +1,70 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>new footer</title>
+    <link rel="stylesheet" type="text/css" href="{%static 'icofont/icofont.min.css' %}">
+    <link rel="stylesheet" href="{%static 'css/bootstrap.min.css' %}">
+    <style>
+        a.a1{position:relative;}
+        a.a1:hover{left:5px}
+
+        .mybg{background-color:hsl(0, 6%, 93%); color: grey ; text-decoration: none; border:1px solid grey; border-radius:0% 0% 20% 0%; padding:8px;}
+        .mybg:hover{ background: linear-gradient(109.6deg, rgb(229, 68, 121) 11.2%, #7c1fa8 91.2%); color: white;}
+
+        .a1move{position:relative}
+        .a1move:hover{padding-left:10px;}
+    </style>
+</head>
+<body>
+    <!--<i class="icofont-ui-call"></i>
+    <i class="icofont-facebook icofont-3x"></i>
+    <i class="icofont-kid icofont-5x"></i>
+    <i class="icofont-flora-flower icofont-10x"></i>-->
+    <div class="row bg-dark p-4 text-light">
+        <div class="col-1 pt-4"><img class="img-fluid" src={% static "images/SHIELD.png" %} style="border-radius:50%;"></div>
+        <div class="col-3" style="position:relative">
+            <h3><span class="border-bottom border-3 pb-2">Abou</span>t Us</h3>
+            <p class="text-secondary pt-3" style="text-align:justify">We are web tech company that provides you solution to every security issue. From securinhg your data to work place we assure you 
+                the best services
+            </p>
+        </div>
+        <div class="col-2">
+            <h3 class="pb-3"><span class="border-bottom border-3 pb-2">Get In</span> Touch</h3>
+            <i class="icofont-location-pin text-secondary">Street 5, khalsa college, amritsar</i><br>
+            <i class="icofont-ui-call text-secondary">+91 9056390208</i><br>
+            <i class="icofont-ui-message text-secondary">&nbsp;cybershield@gmail.com</i> <br>
+            <i class="icofont-clock-time text-secondary">Mon-Fri,9AM-6PM</i><br>
+        </div>
+        <div class="col-2">
+            <h3 class="pb-3"><span class="border-bottom border-3 pb-2">Usefu</span>l Links</h3>
+            <A HREF="#" class="a1move text-warning-subtle" style="text-decoration:none;">//HELPDESK</A><br>
+            <A HREF="#" class="a1move text-warning-subtle" style="text-decoration:none">//DOCUMENTATION</A><br>
+            <A HREF="#" class="a1move text-warning-subtle" style="text-decoration:none">//GETTING STARTED</A><br>
+        </div>
+        <div class="col-2"><H3 class="pb-3"><span class="border-bottom border-3 pb-2">Compa</span>ny</H3>
+            <A HREF="#" class="a1move" style="text-decoration:none">//JOB OFFERS</A><br>
+            <A HREF="#" class="a1move" style="text-decoration:none">//NEWS</A><br>
+            <A HREF="#" class="a1move" style="text-decoration:none">//OUR TEAM</A></div>
+        <div class="col-2">
+            <h3 class="pb-4"><span class="border-bottom border-3 pb-2">Follow</span> Us On</h3>
+                <a href="#" class="mybg bg-dark"><i class="icofont-facebook"></i></a>
+                <a href="#" class="mybg bg-dark"><i class="icofont-instagram"></i></a>
+                <a href="#" class="mybg bg-dark"><i class="icofont-twitter"></i></a><br><br>
+                <a href="#" class="mybg bg-dark"><i class="icofont-pinterest"></i></a>
+                <a href="#" class="mybg bg-dark"><i class="icofont-linkedin"></i></a>
+                <a href="#" class="mybg bg-dark"><i class="icofont-youtube"></i></a>
+            </div>
+        </div>
+        <div class="row bg-dark-subtle text-light">
+            <div class="col-3">
+            <P class="text-dark ps-1 pt-2" style="vertical-align: bottom;">CYBERSHIELD</P></div>
+            <div class="col-5"></div>
+            <div class="col-4 pt-2"><SPAN style="text-align:right"><a HREF="#">HOME</a>&nbsp;&nbsp;//&nbsp;&nbsp;<a HREF="#">CONTACT US</a>&nbsp;&nbsp; //&nbsp; &nbsp;<a HREF="#">TESTIMONIALS</a> &nbsp;&nbsp;//&nbsp;&nbsp; <a HREF="#">WORK WITH US</a></SPAN></div>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<body style="background-color: rgb(251, 236, 236);">
+<div class="row mt-4">
+    <div class="col-1"></div>
+    <div class="col-7">
+        <center>
+            <h1>BANNER GRABBING RESULTS</h1>
+        </center>
+    </div>
+    <div class="col-4 p-2">
+        <a type="button" class="btn btn-success" href="{% url 'bannergrab' %}" style="text-decoration: none;">SCAN ANOTHER<img src="{% static 'images/rescan.png' %}" style="border-radius: 50%;width:30px;height:30px"></a>
+    </div>
+</div>
+<!-- hello -->
+<div class="row mt-3 mb-3">
+    <div class="col-11">
+        <h3><i class="icofont-arrow-right icofont-1x"></i>SCAN SUMMARY</h3>
+        <div class="card" style="width:63rem">
+            <div class="row m-2">
+                <div class="col-4">
+                    <h4>TARGET : {{target}}</h4>
+                </div>
+                <div class="col-4">
+                    <h4>Scan status: Complete</h4>
+                </div>
+                <div class="col-4">
+                    <h4 id="load-time" style="text-align: right;"></h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<h3><i class="icofont-arrow-right icofont-1x"></i>OUTPUTS</h3>
+<div class="card p-3 mb-4" style="width:63rem">
+{% for key in p%}
+<h4>{{key}}</h4>
+{% endfor %}
+</div>
+<script>
+    // Measure page load time
+    window.onload = function() {
+        var loadTime = ((window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart)/1000).toFixed(2);
+
+        // Display the load time on the page
+        var loadTimeDisplay = document.getElementById('load-time');
+        loadTimeDisplay.textContent = 'Scan duration: ' + loadTime + ' seconds';
+    };
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'sidebar.html' %}
+{% block content%}
+{% load static %}
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="{% static 'icofont/icofont.min.css' %}">
+</head>
+<body style="background-color:rgb(251, 236, 236)">
+    <div class="row">
+        <div class="col-2"></div>
+        <div class="col-8 mt-5">
+            <H2 class="text-center" style="font-size: 40px;">MY PROFILE</H2>
+            <div class="card mb-3" style="border-radius:30px">
+                <div class="container pt-2" style="background-color: black;border-radius: 30px 30px 0 0;">
+                    <center>
+                        {% if expert.image %}
+                        <img src="{{ expert.image.url }}" style="border:3px solid white;border-radius: 50%;position: relative;height:150px;width:150px;">
+                         {% else %}
+                         <img src="{% static 'images/male_user1.jpg' %}" style="border:3px solid white;border-radius: 50%;position: relative;height:150px;width:150px;background-color: antiquewhite;">
+                        {% endif %}
+                    </center>
+                </div> 
+                <div class="row m-5">
+                <form action="" method="GET">
+                <div class="row m-0">
+                <div class="col-6">
+                <label for="name">Name</label><br>
+                <input type="text" class="form-control" value="{{expert.name}}" readonly><br>
+                <label for="name">Email</label><br>
+                <input type="text" class="form-control" value="{{expert.email}}" readonly><br>
+                <label for="name">Gender</label><br>
+                <input type="text" class="form-control" value="{{expert.gen}}" readonly><br>
+                </div>
+                <div class="col-6">
+                <label for="name">DOB(yyyy-mm-dd)</label><br>
+                <input type="text" class="form-control" value="{{expert.DOB}}" readonly><br>
+                <label for="name">Contact</label><br>
+                <input type="text" class="form-control" value="{{expert.contact}}" readonly><br>
+                <label for="name">Pincode</label><br>
+                <input type="text" class="form-control" value="{{expert.pincode}}" readonly>
+                </div>
+                <div class="row m-0">
+                <label for="name">Address</label><br>
+                <input type="text" class="form-control" value="{{expert.address}}" readonly><br>
+                </div>
+                </div>
+            <center>
+                <a href="{% url 'editprof'%}" style="text-decoration: none;">
+                <button type="button" class="form-control mt-3" style="width:10rem;background-color: black;color:white">Edit profile</button>
+                </a>
+            </center>
+                </form>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-2"></div>
+    </div>
+    
+{% endblock %}

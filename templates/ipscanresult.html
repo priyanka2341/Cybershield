@@ -1,0 +1,113 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+  table {
+      border-collapse: collapse;
+      width: 100%;
+  }
+  th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: left;font-size: 13px;
+  }
+</style>
+<body style="background-color: rgb(251, 236, 236);">
+<center><h1 style="color:rgb(251, 236, 236);background-color: black;margin-right: 70px;" class="mt-3">IP ADDRESS SCANNING RESULT</h1></center><br><br>
+<div class="row   rounded shadow" style="background-color:black;width:96%">
+<div class="col-3" style="padding-left: 20px;">
+  <img src="{% static 'images/ip.webp' %}" alt="" height="100px" width="130px" style="margin-left: 20px;"> <h5 style="color: rgb(236, 228, 228);font-size: 20px;margin-left: 20px;";>Submitted IP: <span style="color:blue;margin-left: 30px;font-size: 20px;">{{submittedip}}</span></h5></div>
+  <div class="col-9" style="padding-left: 10px;padding-top: 7px;float:left">
+    <h6 style="color: white;float: left;margin-right: 60px;"> IP Address owner:<br><span style="color: rgb(66, 216, 66);">{{own}} </span></h6>
+   <!-- Display "Safe" word if safe_word is not empty -->
+{% if safe_word %}
+  <h3 style="color: white;float: left;margin-right: 60px;  background-color:green;">{{ safe_word }}</h3>
+{% endif %}
+    <h6 style="color: white;margin-right: 60px;float: left;"> Status:<br><span style="color: rgb(66, 216, 66);">{{code_status}} </span></h6>
+    <h6 style="color: white;">IP's Existing Location:<br><span style="color: rgb(66, 216, 66);"> {{cou}} </span></h6>
+
+    <br>
+
+  <h6 style="color: white;float: left;margin-right: 60px;"> Last Https Certificate Date:<br><span style="color: rgb(66, 216, 66);">{{hcd}} </span></h6>
+  <h6 style="color: white;float: left;margin-right: 60px;">Last Analysis Date:<br><span style="color: rgb(66, 216, 66);"> {{lad}} </span></h6> 
+  <h6 style="color: white;float: left;margin-right: 60px;">Last Modification Date:<br><span style="color: rgb(66, 216, 66);"> {{lmd}} </span></h6>
+</div></div>
+
+
+
+
+<div class="row mt-4" style="width:105%;margin-left: 150px;">
+
+  <div class="col-4" style="margin-top: 24px; background-color: rgb(231, 223, 223);">
+    <h4 style="color:rgb(66, 216, 66);text-align: center;background-color: black;">HTTPS CERTIFICATE DETAILS</h4>
+<center>
+  <table style="border: 2px solid black; border-collapse: collapse;margin-top:20px;height:300px;">
+    <tr style="border: 2px solid black;color: black;">
+      <th style="color: blue;background-color: rgb(193, 184, 183);">ISSUER</th>
+      <th style="color: blue;background-color: rgb(193, 184, 183);">ISSUE LOCATION</th>
+    </tr>
+    {% for key, value in issuer.items %}
+    <tr style="border: 2px solid black;">
+      <td style="color: black;">{{ key }}</td>
+      <td style="color: black;">{{ value }}</td>
+    </tr>
+    {% endfor %}
+    <tr style="border: 2px solid black;color: black;">
+        <th style="color: blue;background-color: rgb(193, 184, 183);">VALIDITY</th>
+        <th style="color: blue;background-color: rgb(193, 184, 183);">TIME</th>
+      </tr>
+      {% for key, value in validity.items %}
+      <tr style="border: 2px solid black;">
+        <td style="color:black;">{{ key }}</td>
+        <td style="color: black;">{{ value }}</td>
+      </tr>
+      {% endfor %}
+  </table>
+</center>  </div>
+
+  <div class="col-3" style="margin-top: 24px;background-color: rgb(231, 223, 223);">
+    <h4 style="color:rgb(66, 216, 66);text-align: center;background-color: black;">STATISTICS</h4>
+<center>
+  <table style="border: 2px solid black; border-collapse: collapse;margin-top:20px;height:305px">
+    <tr style="border: 2px solid black;color: black;">
+      <th style="color: blue;">Content Report</th>
+      <th style="color: blue;">No of Reports</th>
+    </tr>
+    {% for key, value in las.items %}
+    <tr style="border: 2px solid black;">
+      <td style="color: black;">{{ key }}</td>
+      <td style="color:black;">{{ value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</center>
+  </div>
+
+</div>
+
+
+<div class="card p-5 " style="position:absolute;left:25%;width:70%;background-color:rgb(118, 117, 117);margin-top: 140px;">
+  <p style="font-size:30px;text-align: center;color: white;">ANTIVIRUS AND THEIR RESULTS <span style="color:red;font-size:20px">(Number Of Results: {{l|length}})</span></p>
+    <div>
+      <table>
+        <tr style="background-color: black;color: white;">
+          <th>Antivirus</th>
+          <th>Method</th>
+          <th>Engine</th>
+          <th>Category</th>
+          <th>Result</th>
+        </tr>
+        {% for key, value in l.items %} 
+        <tr style="background-color: rgb(218, 209, 209);color:black;">
+          <td>{{key}}</td>
+          {% for key, value in value.items %}
+          <td>{{value}}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Encryption Result</title>
+    <style>
+        body{
+        background-color: rgb(251, 236, 236);
+    }
+    </style>
+</head>
+<body style="background-color: rgb(251, 236, 236);">
+    <center><h1 style="color:rgb(216, 200, 200);background-color: black;margin-right: 90px;margin-left: -10px;" class="mt-3">ENCRYPTED TEXT</h1></center><br><br>
+
+        
+        <div class="col-5" style="border: 2px solid black ; box-shadow: 0px 0px 20px 20px rgb(225, 222, 222);margin-left: 280px;height: auto;padding: 50px;margin-top: 50px;background-color: rgb(237, 231, 231);">
+            <p class="fs-5"><b>Original Text :</b> <span style="font-size: 1.3rem;">{{og_text}}</span></p>
+            <p class="fs-5"><b>Encrypted Text :</b><span><textarea class="ps-2" rows="6" cols="35" readonly style="background-color: #f5efed;border: none;color:#d14031" >{{en_text}}</textarea></span></p>
+        </div>
+        <form method="POST" action="{% url 'text_encryption_res' %}" enctype="multipart/form-data" style="margin-top: 60px;margin-right:170px;">
+            {% csrf_token %}
+            <input type="hidden" value="{{en_text}}" name="en_text">
+            <button type="submit" class="btn btn-dark d-block m-auto" style="padding: 17px;">Text Decryption</button>
+        </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        alert("Encryption key has been shared with the email-id specified by you")
+    </script>
+</body>
+</html>
+{% endblock %}

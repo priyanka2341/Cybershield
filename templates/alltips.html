@@ -1,0 +1,87 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>top security tips</title>
+    <style>
+        a.a2{padding-left:1px;font-size: 17px;}
+        a.a2:hover{padding-left:15px;}
+    </style>
+</head>
+<body><!-- style="background-color:rgb(218, 209, 209);">-->
+<div class="row" style="background-color: #f1ecec;">
+    <div class="col-2"></div>
+    <div class="col-8" data-aos="fade-up" data-aos-duration="2000">
+        <center>
+        <img src="{% static 'images/sectips-bg.png' %}" class="m-0" style="width:15rem">
+        <p style="font-size: 50px;"><b>Tools and tips that<span style="color:rgb(43, 162, 202)"> help you <br>stay safe online</span></b></p>
+        <p style="font-size:25px">
+        We provide sorted tips for your privacy concerns. 
+        There are a few additional steps that you can take to manage your online security
+        and choose the right level of protection for you.
+        </p>
+        </center>
+    </div>
+    <div class="col-2"></div>
+</div>
+<div class="row m-3">
+    <div class="col-2"></div>
+    <div class="col-8">
+        <h3 style="color:brown">Pages</h3>
+        {% for i in data%}
+        <div class="row pt-2 pb-2" style="border-top:2px solid grey">
+        <div class="col-10">
+        <h4><i class="icofont-caret-right"></i><b>{{i.title}}</b></h4>
+        </div>
+        <div class="col-2">
+        {% if i.docs %}
+            <a href="{{ i.docs.url }}" class="a2" target="_blank"><span><img src="{% static 'images/DOWNLOADICON.png' %}" style="WIDTH:60%"></a>
+        {% else %}
+            No document available
+        {% endif %}
+        </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="col-2"></div>
+</div>
+<div class="row p-4" style="background-color: #f1ecec;">
+  <div class="col-2"></div>
+  <div class="col-8" data-aos="fade-up">
+    <center>
+        <img src="{% static 'images/sectips-bg.png' %}" class="m-0" style="width:10rem">
+        <p style="font-size: 35px;color:rgb(0, 0, 0)"><b>Explore more ways that<br> we keep you safe online</b></p>
+    </center>
+    <div class="d-flex flex-wrap justify-content-center">
+        <div class="card m-2 rounded" style="width: 18rem;">
+            <div class="card-body">
+                <h2 class="card-title">Cyber Laws</h2>
+                <p class="card-text">All the laws related to cyber crimes are stated below</p>
+                <a href="{% url 'laww' %}" class="card-link"><i class="icofont-arrow-right icofont-3x text-dark"></i></a>
+            </div>
+        </div>
+        <div class="card m-2 rounded" style="width: 18rem;">
+            <div class="card-body">
+                <h2 class="card-title">Security Alerts</h2>
+                <p class="card-text">Learn more about how we provide security alerts.</p>
+                <a href="{% url 'alrt' %}" class="card-link"><i class="icofont-arrow-right icofont-3x text-dark"></i></a>
+            </div>
+        </div>
+        <div class="card m-2 rounded" style="width: 18rem;">
+            <div class="card-body">
+                <h2 class="card-title">Security Threats</h2>
+                <p class="card-text">Learn more about the security threats that affect you.</p>
+                <a href="{% url 'athreat' %}" class="card-link"><i class="icofont-arrow-right icofont-3x text-dark"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <div class="col-2"></div>
+</div>
+
+{% endblock %}

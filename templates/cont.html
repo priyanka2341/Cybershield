@@ -1,0 +1,183 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+  <link rel="stylesheet" href="{% static 'icofont/icofont.min.css'%}">
+
+  <style>
+    .contact-form {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .contact-form input[type="text"],
+    .contact-form textarea {
+      border: 2px solid #3498db;
+      border-radius: 5px;
+      padding: 10px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s ease-in-out;
+      animation: slideInLeft 2s ease-in-out;
+    }
+
+    .contact-form input[type="text"]:focus,
+    .contact-form textarea:focus {
+      border-color: #2ecc71;
+    }
+
+    .contact-form textarea {
+      height: 150px;
+    }
+
+    .contact-form button[type="submit"] {
+      background-color: #2ecc71;
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 2s ease-in-out;
+      animation: slideInRight 1s ease-in-out;
+    }
+
+    .contact-form button[type="submit"]:hover {
+      background-color: #27ae60;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-100px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+  
+
+    img {
+    
+      background-attachment: fixed;
+      background-size: cover;
+
+    }
+
+  
+    @keyframes anim1 {
+    0%{font-size:18px;}
+    10%{font-size:20px;}
+    20%{font-size:22px;}
+    30%{font-size:24px;}
+    40%{font-size:24px;}
+    50%{font-size:22px;}
+    60%{font-size:20px;}
+    70%{font-size:18px;}
+    
+    }
+  </style>
+</head>
+
+<body style="background-color: rgb(251, 236, 236);">
+
+  <img src={% static "images/Contact_Us.jpg" %} width="100%" height="350px">
+
+  <div class="container" style="margin-top: 10%;">
+    <div class="row border bg-light"  style="background-image: url({% static 'images/formbg.jpg' %});margin-right:90px;margin-left:140px" >
+      <p style="text-align: center;margin-top: 20px;font-size: 28px;">Start the conversation to establish good relationship and business</p>
+      <img src={% static "images/icon.webp" %} style="height: 140px;width:280px;margin-left: 370px;margin-top: -24px;">
+      <div class="col-1">
+      </div>
+      <div class="col-5 ">
+        <div class="contact-form  shadow pb-5" style="margin-left:150px;width:100%;" >
+          <form method="POST" action="">
+            {% csrf_token %}
+            {{msg}}
+            <div class="form-group">
+                <textarea class="form-control" rows="3" name="message" placeholder="Send your Message" style="border:1px solid black"></textarea>
+            </div>
+            <div class="form-group">
+                <input type="email" class="form-control" name="em" placeholder="Your Email (Required)" style="border:1px solid black" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" name="nm" placeholder="Your Name (Required)" style="border:1px solid black" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" class="form-control" name="ph" placeholder="Phone Number (Required)" style="border:1px solid black" pattern="[0-9]{10}" required>
+                <small>Enter a 10-digit phone number</small>
+            </div>
+            <button type="submit" class="btn btn-block bg-dark" style="margin-top: 25px;">Send Message</button>
+        </form>
+        
+        </div>
+      </div>
+      <div class="col-4 mt-4  mb-5 pt-4 " style="margin-left: 170px;">
+        <i class="icofont-ui-call icofont-5px"><span style="font-size:25px"> OUR CONTACTS</span></i>
+        <hr>
+        <div class="text-secondary display-8">
+          9056390208
+          <br>
+          8699884674
+        </div><br>
+        <i class="icofont-location-pin icofont-5px"><span style="font-size:20px"> WHERE WE ARE</span></i>
+          <hr>
+          <div class="text-secondary display-8">
+            123 Some Street,<br>
+            Anyrown Amritsar,CA _AMRITSAR</div><br>
+        <i class="icofont-telephone icofont-5px"><span style="font-size:20px"> PHONE</span></i>
+            <hr>
+            <div class="text-secondary display-8">Hotline:1009 678 456</div>
+          <br>
+        <i class="icofont-ui-email icofont-5px"><span style="font-size:20px"> EMAIL</span></i>
+            <hr>
+            <div class="text-secondary display-8">garimalakhanpal16@gmail.com<br>
+              26priyankaarora07@gmail.com</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  <h1 style="font-size:40px;font-weight:bold;margin-left: 155px;margin-top: 14%;"> FIND US HERE <img src={% static "images/gmap.png" %}  height="50px" width="50px"> </h1>
+<div class="row m-0" style="width:1250px;"> 
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d102678.88735227818!2d74.90600210350703!3d31.649329402652608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1706076275035!5m2!1sen!2sin"
+    height="450px" style="margin-left:150px;margin-right: 60px;"  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  
+</div><br><br><br><br>
+
+{% endblock %}

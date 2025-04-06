@@ -1,0 +1,469 @@
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>CYBERSHIELD</title>
+    <link rel="icon" href="{% static 'images/SHIELD1.png' %}" type="image/png">
+
+    <link rel="stylesheet" href="{%static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{%static 'icofont\icofont.min.css' %}">
+	
+	<link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style type="text/css">
+    @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+* {
+margin: 0;
+padding: 0;
+user-select: none;
+box-sizing: border-box;
+font-family: 'Poppins', sans-serif
+}
+
+h1{font-family: 'Eb Garamond';}
+  h3{font-family: 'Eb Garamond';}
+  h2{font-family: 'Eb Garamond';}
+  h4{font-family: 'Eb Garamond';}
+  p{font-family: 'Eb Garamond';}
+
+body {
+background-color: #eee
+}
+
+.btn1 {
+position: absolute;
+top: 10px;
+left: 45px;
+height: 37px;
+width: 37px;
+text-align: center;
+background:black;
+border-radius: 3px;
+cursor: pointer;
+transition: left 0.4s ease
+}
+
+.btn1.click {
+left: 260px
+}
+
+.btn1 span {
+color: white;
+font-size: 15px;
+line-height: 36px
+}
+
+.btn1.click span:before {
+content: '\f00d'
+}
+
+.sidebar {
+position: fixed;
+width: 250px;
+left: -250px;
+top:0px;
+bottom:0px;
+background:black;
+transition: left 0.4s ease;
+overflow-y: scroll;
+flex-wrap: nowrap;
+scrollbar-width:none;
+-webkit-overflow-scrolling:auto;
+}
+
+.sidebar.show {
+left: 0px;
+}
+
+
+
+
+.sidebar .text {
+color: white;
+font-size: 19px;
+font-weight: 600;
+line-height: 65px;
+text-align: center;
+background:black;
+letter-spacing: 1px
+}
+
+nav ul {
+background:black;
+height: 100%;
+width: 100%;
+list-style: none;
+padding-left: 10px
+}
+
+nav ul li {
+line-height: 50px;
+border-top: 1px solid #140e36
+}
+
+
+nav ul li a {
+position: relative;
+color: white;
+text-decoration: none;
+font-size: 13px;
+padding-left: 14px;
+font-weight: 500;
+display: block;
+width: 100%;
+border-left: 3px solid transparent;
+}
+
+nav ul li.active a {
+color: rgb(75, 215, 240);
+background:black;
+border-left-color:rgb(75, 215, 240)
+}
+
+nav ul li a:hover {
+background:black
+}
+
+.feat-show {
+transition: all 0.5s
+}
+
+nav ul li.active ul {
+transition: all 0.5s
+}
+
+nav ul ul {
+position:static;
+display:none;
+max-height:170px;
+}
+
+nav ul.show {
+display: block;
+transition: all 0.5s
+}
+
+nav ul ul li {
+line-height: 42px;
+border-top: none;
+}
+
+nav ul ul li a {
+font-size: 12px;
+color: #e6e6e6
+}
+
+nav ul li.active ul li a {
+color: #e6e6e6;
+background:black;
+border-left-color: transparent
+}
+
+a:hover {
+color:rgb(75, 215, 240) !important
+}
+
+nav ul ul li a:hover {
+color: rgb(75, 215, 240) !important;
+background:black !important
+}
+
+nav ul li a span {
+position: absolute;
+top: 50%;
+right: 20px;
+transform: translateY(-50%);
+font-size: 15px;
+transition: transform 0.4s
+}
+
+nav ul li a span.rotate {
+transform: translateY(-50%) rotate(-180deg)
+}
+
+.content {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+color: #140e36;
+z-index: -1;
+text-align: center
+}
+    body{
+        overflow-x: hidden;
+    }
+   #chatbot-container {
+        display: none; /* Ensures chatbot starts hidden */
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        width: 300px;
+        height: 400px;
+        background-color: #d2aeae;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+       
+    }
+   
+    #chat-container {
+        flex-grow: 1;
+        padding: 10px;
+        overflow-y: auto;
+        max-height: 360px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    #chat-form {
+        background-color: #d2aeae;
+        position: fixed;
+        bottom: 45px;
+        right: 20px;
+        width:300px;
+        border-radius:0 0 0 10px;
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-top: 1px solid #ccc;
+    }
+
+    #user-input {
+        width: 80%;
+        padding: 5px 10px;
+        border-radius: 15px;
+        border: 1px solid #ccc;
+    }
+
+    #chat-form button {
+        width: 15%;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        padding: 5px;
+        cursor: pointer;
+    }
+
+    .message {
+        padding: 10px;
+        border-radius: 15px;
+        color: #ffffff;
+        max-width: 80%;
+        word-wrap: break-word;
+    }
+
+    .user-message {
+        align-self: flex-end;
+        text-align: right;
+        padding:10px;
+        color:white;
+        background-color: #007bff;
+        border-radius: 15px;
+    }
+
+    .bot-message {
+        text-align: left;
+        padding:15px;
+        color:white;
+        border-radius: 10px;
+        align-self: flex-start;
+        background-color: #333333;
+    }
+    
+    .boxes {
+    width: 300px;
+    float: left;
+    margin: 15px;
+    margin-left: 25px;
+    margin-bottom: 40px;
+    color: #fff;
+    height: 190px;
+    box-shadow: 0 0 5px #629c7f;
+    background-color: #050907;
+    padding:20px;
+    font-size: 13px;
+}
+    .col-4:hover h2 {
+        transform: scale(1.1);
+    }
+    .btnn {
+width: 300px;
+height: 200px;
+cursor: pointer;
+color: rgb(102, 210, 169);
+font-size: 17px;
+border-radius: 1rem;
+border: none;
+position: relative;
+background: #100720;
+transition: 0.1s;
+}
+
+.btnn::after {
+content: '';
+width: 100%;
+height: 100%;
+background-image: radial-gradient( circle farthest-corner at 10% 20%, rgb(21, 154, 141) 17.8%, rgb(24, 152, 135) 100.2% );
+filter: blur(1px);
+color: black;
+z-index: -1;
+position: absolute;
+left: 0;
+top: 0;
+}
+
+.btnn:active {
+transform: scale(0.9) rotate(3deg);
+background: radial-gradient( circle farthest-corner at 10% 20%,  rgb(6, 6, 6) 17.8%, rgb(7, 7, 7) 100.2% );
+transition: 0.5s;
+}
+
+</style>
+	
+<nav class="sidebar show">
+    <div class="text mt-2 mb-3" style="font-size: 20px;"> <img src="{% static 'images/shield.png.jpg' %}" style="border-radius: 50%;height:70px;width:70px">CYBERSHIELD </div>
+    <ul class="main_side">
+        <li class="{% if request.path == '/dashboard' %} active {% endif %}"><a  href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="{% if request.path == '/index' %} active {% endif %}"><a href="{% url 'index' %}">Home Page</a></li>
+        
+        <li > <a href="#" id="1"><i class="icofont-user-alt-7"></i> My account<span class="fas fa-caret-down"></span> </a>
+            <ul class="item-show-1">
+                <li class="{% if request.path == '/userprof' %} active {% endif %}"><a href="{% url 'userprof' %}">My Profile</a></li>
+                <li class="{% if request.path == '/editprof' %} active {% endif %}"><a href="{% url 'editprof' %}">Edit Profile</a></li>
+                <li class="{% if request.path == '/changepass' %} active {% endif %}"><a href="{% url 'changepass' %}">Change Password</a></li>
+        
+            </ul>
+        </li>
+        <li> <a href="#" id="2"><i class="icofont-world"></i> WHOIS LOOK UP <span class="fas fa-caret-down"></span> </a>
+            <ul class="item-show-2">
+                <li class="{% if request.path == '/domainscan' %} active {% endif %}"><a href="{% url 'domainscan' %}">Domain Scanner</a></li>
+                <li class="{% if request.path == '/ipscan' %} active {% endif %}"><a href="{% url 'ipscan' %}">IP Scanner</a></li>
+                <li class="{% if request.path == '/bannergrab' %} active {% endif %}"><a href="{% url 'bannergrab' %}">Banner Grabbing</a></li>
+                <li class="{% if request.path == '/whoisscan' %} active {% endif %}"><a href="{% url 'whoisscan' %}">WHOIS Scanner</a></li>
+            </ul>
+        </li>
+        <li> <a href="#" id="3"><i class="icofont-lock"></i> Port Scanner <span class="fas fa-caret-down"></span> </a>
+            <ul class="item-show-3">
+                <li class="{% if request.path == '/quickscan' %} active {% endif %}"><a href="{% url 'quickscan' %}">Quick Scan</a></li>
+                <li class="{% if request.path == '/rangescan' %} active {% endif %}"><a href="{% url 'rangescan' %}">Range scan</a></li>
+                <li class="{% if request.path == '/particularscan' %} active {% endif %}"><a href="{% url 'particularscan' %}">Particular Scan</a></li>
+            </ul>
+        </li>
+        <li> <a href="#" id="4"><i class="icofont-file-document"></i> File Tools <span class="fas fa-caret-down"></span> </a>
+            <ul class="item-show-4">
+                <li class="{% if request.path == '/filescan' %} active {% endif %}"><a href="{% url 'filescan' %}">File Scanner</a></li>
+                <li class="{% if request.path == '/text_encryption' %} active {% endif %}"><a href="{% url 'text_encryption' %}">Text Encryption</a></li>
+                <li class="{% if request.path == '/text_decryption' %} active {% endif %}"><a href="{% url 'text_decryption' %}">Text Decryption</a></li>
+            </ul>
+        </li>
+        <li class="{% if request.path == '/urlscan' %} active {% endif %}"><a href="{% url 'urlscan' %}"><i class="icofont-world"></i>URL Scanner</a></li>
+        <li class="{% if request.path == '/phishinglist' %} active {% endif %}"><a href="{% url 'phishinglist' %}"><i class="icofont-world"></i>Phishing Website Scanner</a></li>
+        <li class="{% if request.path == '/securitynews' %} active {% endif %}"><a href="{% url 'securitynews' %}"><i class="icofont-page"></i> CyberNews</a></li>
+        <li class="{% if request.path == '/review' %} active {% endif %}"><a href="{% url 'review' %}"><i class="icofont-page"></i> Reviews</a></li>
+        <li class="{% if request.path == '/helpnsup' %} active {% endif %}"><a href="{% url 'helpnsup' %}"><i class="icofont-headphone-alt-2"></i> Help and Support</a></li>
+        <li class="{% if request.path == '/privacypolicy' %} active {% endif %}"><a href="{% url 'privacypolicy' %}"><i class="icofont-world"></i>Privacy Policy</a></li>
+        <li class="{% if request.path == '/logout' %} active {% endif %}"><a href="{% url 'logout' %}"><i class="icofont-power"></i> Log out</a></li>
+    </ul>
+</nav>
+<div class="row">
+    <div class="col-md-3"></div>
+    <div class="col-md-9">
+    
+
+        {% block content %}
+
+        {% endblock %}
+    </div>
+</div>
+<!--chatbot-->
+<button id="chatbot-toggle-button" style="position: fixed; bottom: 10px; right: 20px;border-radius: 50%;height:15%;z-index: 0;"><img src="{% static 'images/KIA.jpg' %}" style="border-radius:50%;width:90%;height:90%;box-shadow:"/></button>
+<div id="chatbot-container" style="display:none">
+    <div id="chat-container">
+        <!--Chat messages will be added here -->
+    </div>
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Type a message...">
+        <button type="submit" style="width:30%">Send</button>
+    </form>
+</div>
+
+<script>
+    // Function to toggle visibility of chatbot container
+    function toggleChatbot() {
+        var chatbotContainer = document.getElementById('chatbot-container');
+        chatbotContainer.style.display = (chatbotContainer.style.display === 'none') ? 'block' : 'none';
+    }
+
+    // Event listener for chatbot toggle button
+    document.getElementById('chatbot-toggle-button').addEventListener('click', toggleChatbot);
+
+    // Function to send user message and display bot response
+    function sendMessage(event) {
+        event.preventDefault();
+
+        var userInput = document.getElementById('user-input').value;
+        var chatContainer = document.getElementById('chat-container');
+        var messageElement = document.createElement('p');
+        messageElement.textContent = 'You: ' + userInput;
+        messageElement.classList.add('user-message');
+        chatContainer.appendChild(messageElement);
+
+        // Call your backend API to get bot response and append it to chat container
+        fetch('/chat/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ 'message': userInput })
+        })
+        .then(response => response.json())
+        .then(data => {
+            var botResponseElement = document.createElement('p');
+            botResponseElement.textContent = 'Bot: ' + data.response;
+            botResponseElement.classList.add('bot-message');
+            chatContainer.appendChild(botResponseElement);
+
+        });
+
+        // Clear input field
+        document.getElementById('user-input').value = '';
+    }
+
+    // Attach sendMessage() function to form submission event
+    document.getElementById('chat-form').addEventListener('submit', sendMessage);
+</script>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script type="text/javascript">
+	$('.btn1').click(function(){
+$(this).toggleClass("click");
+$('.sidebar').toggleClass("show");
+});
+
+
+$('.sidebar ul li a').click(function(){
+var id = $(this).attr('id');
+$('nav ul li ul.item-show-'+id).toggleClass("show");
+$('nav ul li #'+id+' span').toggleClass("rotate");
+
+});
+
+$('nav ul li').click(function(){
+$(this).addClass("active").siblings().removeClass("active");
+});
+
+</script>
+
+
+</body>
+</html>

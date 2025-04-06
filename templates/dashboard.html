@@ -1,0 +1,180 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<html>
+<head>
+    <title></title>
+    <link rel="stylesheet" type="text/css" href="{%static 'icofont/icofont.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{%static 'css/bootstrap.min.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body{
+            background-color: rgb(0, 0, 0);
+            margin-left:-180px;
+            overflow-x: hidden;
+        }
+       
+        
+    .boxes {
+    width: 300px;
+    float: left;
+    margin: 15px;
+    margin-left: 25px;
+    margin-bottom: 40px;
+    color: #fff;
+    height: 190px;
+    box-shadow: 0 0 5px #629c7f;
+    background-color: #050907;
+    padding:20px;
+    font-size: 13px;
+}
+    .col-4:hover h2 {
+        transform: scale(1.1);
+    }
+    .btnn {
+  width: 300px;
+  height: 200px;
+  cursor: pointer;
+  color: rgb(102, 210, 169);
+  font-size: 17px;
+  border-radius: 1rem;
+  border: none;
+  position: relative;
+  background: #100720;
+  transition: 0.1s;
+}
+
+.btnn::after {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient( circle farthest-corner at 10% 20%, rgb(21, 154, 141) 17.8%, rgb(24, 152, 135) 100.2% );
+  filter: blur(1px);
+  color: black;
+  z-index: -1;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.btnn:active {
+  transform: scale(0.9) rotate(3deg);
+  background: radial-gradient( circle farthest-corner at 10% 20%,  rgb(6, 6, 6) 17.8%, rgb(7, 7, 7) 100.2% );
+  transition: 0.5s;
+}
+
+</style>
+
+    
+ 
+</head>
+<body>
+<!-- Insert this tag where you want the widget to render -->
+<h4></h4>
+<iframe width="100%" height="553" src="https://cybermap.kaspersky.com/en/widget/dynamic/dark" frameborder="0">
+</iframe>
+<h2 style="color: white;position: absolute;top:0%;right:0%;z-index: 1;background-color: black;padding-top: 2px;padding-left: 10px;padding-right: 10px;">CYBERSHIELD</h2> <br><br><br>
+<h3 style="background-color: black;color:white;text-align: center;box-shadow: 0 0 5px #629c7f;margin-right: 40px;">CYBERSECURITY ARSENALS</h3>
+<div class="row" style="margin-top: 90px;">
+    <div class="col-8">
+        <div class="boxes">
+            <h3 style="color: green;">OAS - On-Access Scan</h3>
+            OAS (On-Access Scan) shows malware detection flow during On-Access Scan, i.e. when objects are accessed during open, copy, run or save operations.
+        </div>
+
+        <div class="boxes" style=" box-shadow: 0 0 5px rgb(223, 149, 149);">
+         <h3 style="color:red ;">ODS - On-Demand Scan</h3>
+            OAS (On-Access Scan) shows malware detection flow during On-Access Scan, i.e. when objects are accessed during open, copy, run or save operations.
+        </div>
+
+        <div class="boxes" style=" box-shadow: 0 0 5px rgb(222, 191, 134);">
+         <h3 style="color:orange ;">MAV - Mail Anti Virus</h3>
+            MAV (Mail Anti-Virus) shows malware detection flow during Mail Anti-Virus scan when new objects appear in an email application (Outlook, The Bat, Thunderbird).   </div>
+
+            
+        <div class="boxes" style=" box-shadow: 0 0 5px rgb(114, 114, 209);">
+         <h3 style="color:blue ;">WAV - Web Anti-Virus</h3>
+            WAV (Web Anti-Virus) shows malware detection flow during Web Anti-Virus scan when the html page of a website opens or a file is downloads. It checks the ports specified in the Web Anti-Virus settings.  </div>
+
+
+         <div class="boxes" style=" box-shadow: 0 0 5px rgb(203, 85, 176);">
+             <h3 style="color:rgb(170, 84, 173) ;">IDS - Intrusion Detection Scan</h3>
+                IDS (Intrusion Detection System) shows network attacks detection flow. </div>
+       
+         
+         <div class="boxes" style=" box-shadow: 0 0 5px rgb(238, 238, 182)">
+                 <h3 style="color: yellow;">VUL - Vulnerability Scan</h3>
+                    VUL (Vulnerability Scan) shows vulnerability detection flow.       </div>
+           
+          
+         <div class="boxes" style=" box-shadow: 0 0 5px rgb(161, 115, 240)">
+         <h3 style="color: rgb(66, 0, 128);">KAS - Kaspersky Anti-Spam</h3>
+            KAS (Kaspersky Anti-Spam) shows suspicious and unwanted email traffic discovered by Kaspersky’s Reputation Filtering technology.   </div>          
+     
+          
+            <div class="boxes" style=" box-shadow: 0 0 5px rgb(82, 214, 192)">
+             <h3 style="color: rgb(54, 178, 137);">BAD - Botnet Activity Detection</h3>
+                KAS (Kaspersky Anti-Spam) shows suspicious and unwanted email traffic discovered by Kaspersky’s Reputation Filtering technology.   </div>          
+       
+        
+        </div>
+       
+        <div class="col-4" style="margin-top: 2%;height: 400px;">
+            <h2 style="background-color: black;color:white;text-align: center;box-shadow: 2px 2px 30px 5px #629c7f;padding: 10px;margin-left:-150px; transition: transform 0.3s;width: 100%;margin-bottom: 190px;">Unlock your potential:<br> Discover our toolkit <br><br><a href="#explore" style="font-size: 23px;text-decoration: none;color:rgb(66, 192, 154)"> Click here to discover </a></h2>
+            <div class="row" style="margin-left:-300px;margin-top: 10px;">
+                <h3 style="text-align: align;color: white;margin-left: 130px;">Real-Time Usage Trends of our cyber tools</h3>
+            <div>
+                <canvas id="usageChart" width="3px" height="3px" style="margin:120px;border: 1px solid white;padding: 20px;margin-top: 10px;"></canvas>
+                </div>
+                </div>
+                <script>
+                    // Sample data representing the usage of each functionality
+                    const functionalityLabels = ['URL Analysis', 'IP Analysis', 'Domain Analysis', 'File Analysis', 'WHOIS Lookup', 'Banner Grabbing', 'Phishing Websites', 'Port Scanning'];
+                    const functionalityUsage = [50, 30, 20, 40, 60, 25, 35, 45]; // Sample usage data (can be dynamic)
+                
+                    // Create a bar chart
+                    const ctx = document.getElementById('usageChart').getContext('2d');
+                    const usageChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: functionalityLabels,
+                            datasets: [{
+                                label: 'Functionality Usage',
+                                data: functionalityUsage,
+                                backgroundColor: 'rgba(54,178,137)', // Blue color
+                                borderColor: 'green',
+                                borderWidth: 3
+                            }]
+                        },
+                        options: {
+                            scales: {
+                                yAxes: [{
+                                    ticks: {
+                                        beginAtZero: true
+                                    }
+                                }]
+                            }
+                        }
+                    });
+                </script>
+        </div>
+        </div>
+  
+ <div class="row" id="explore" style="margin-top: 10%;">
+    <h1 style="text-align: center;color: white;margin-bottom: 50px;font-size: 50px;">Explore our toolkit</h1>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 30px;margin-left: 5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">URL SCANNER</span><br><br> Secure Your Browsing with Our Advanced URL Scanner<br><br> <a href="{% url 'urlscan' %}" style="text-decoration: none;">Explore</a> </button>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 30;margin-left: 5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">PORT SCANNER</span><br><br> Secure Your Browsing with Our Advanced Port Scanner<br><br> <a href="{% url 'quickscan' %}" style="text-decoration: none;">Explore</a> </button>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 30px;margin-left: 5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">FILE SCANNER</span><br><br> Secure Your Browsing with Our Advanced File Scanner<br><br> <a href="{% url 'filescan' %}" style="text-decoration: none;">Explore</a> </button><br>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 70px;margin-left: 20%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">IP SCANNER</span><br><br> Secure Your Browsing with Our Advanced IP Scanner<br><br> <a href="{% url 'ipscan' %}" style="text-decoration: none;">Explore</a> </button>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 70px;margin-left:5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">WHOIS SCANNER</span><br><br> Secure Your Browsing with Our Advanced WHOIS Scanner<br><br> <a href="{% url 'whoisscan' %}" style="text-decoration: none;">Explore</a> </button><br>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 30px;margin-left: 5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">BANNER GRABBING</span><br><br> Secure Your Browsing with Our Advanced Banner Grabbing<br><br> <a href="{% url 'bannergrab' %}" style="text-decoration: none;">Explore</a> </button>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 30px;margin-left: 5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">Phishing Websites</span><br><br> Secure Your Browsing with Our Advanced Phishing websites knowledge<br><br> <a href="{% url 'phishinglist' %}" style="text-decoration: none;">Explore</a> </button>
+    <button type="submit" class="btn mt-3 btnn" style="float: left;margin-right: 30px;margin-left: 5%;margin-bottom: 60px;font-size: 17px;" ><span style="text-align: center;font-size: 24px;font-weight: bold;">Domain SCANNER</span><br><br> Secure Your Browsing with Our Advanced Domain Scanner<br><br> <a href="{% url 'domainscan' %}" style="text-decoration: none;">Explore</a> </button>
+ </div>       
+
+
+
+
+{% endblock %}
+</body>
+</html>

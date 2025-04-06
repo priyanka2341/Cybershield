@@ -1,0 +1,66 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>login form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="{% static 'icofont/icofont.min.css' %}">
+    <style>
+      .video-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+      video{
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      }
+      .move{
+        position:relative;
+      }
+      .move:hover{
+        margin-top:1px;
+      }
+    </style>
+    </head>
+  <body style="background-color: black;">
+    <div class="row">
+        <div class="row text-light video-container">
+          <video autoplay loop muted>
+        <source src={% static "images/backgroundlogin.mp4" %}>
+        </video>
+          <div class="col-3"></div>
+          <br>
+          <div class="col-6 p-5" style="border-radius: 1px; position:relative">
+            <center><i class="icofont-user icofont-7x p-4" style="color:hwb(233 84% 13%);border:2px solid white;border-radius:50%;"></i></center><br><br>
+          <center><h2 style="text-align:center;"class="text-light">LOGIN</h2></center>
+          <br>
+          <br>
+            <form method="POST" action="">
+                {% csrf_token %}
+                <p>{{msg}}</p>
+            <div class="form-group">
+            <label for="email-id"><span style="font-size:20px">E-MAIL ADDRESS<span style="color:red">*</span></label></span>
+            <input type="email" required class="form-control me-2px mb-2px" placeholder="E-Mail Id" name="em"><br>
+            <label for="password"><span style="font-size:20px">PASSWORD<span style="color:red">*</span></span></label>
+            <input type="password" required class="form-control me-2px mb-2px" placeholder="password" name="pw">
+           <p style="text-align:right" class="text-light"><a href="" style="color:white;text-emphasis-color:grey;">Forgot Password?</a></p>
+            <center><button class=" bg-dark-subtle text-dark rounded move p-1" type="submit" ><a>LOGIN</a> </button></center>
+            <p class=" pb-lg-1" style="color:#ffffff;">Don't have an account? <a href="#!"
+                style="color:#ffffff;">register here</a><br>
+            <a href="#!" class="small text-light">Terms of use.</a>
+            <a href="#!" class="small text-light">Privacy policy</a>
+            </p>
+            </div>
+            </form>
+        </div>
+      <div class="col-3"></div>
+    </div>
+    {% endblock %}

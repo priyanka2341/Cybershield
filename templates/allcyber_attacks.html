@@ -1,0 +1,117 @@
+{% extends 'base.html'%}
+{% block content %}
+{% load static %}
+
+<style>
+    /* CSS styles specific to the content block */
+    .content-container {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    .content-carousel {
+        max-width: 1100px; /* Adjust the maximum width as needed */
+        margin: 0 auto; 
+        max-height:840px ;/* Center the carousel horizontally */
+    }
+
+    .content-card {
+        border: 2px solid rgba(12, 11, 11, 0.2);
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        margin-bottom: 30px;
+        background-color: white;
+    }
+
+    .content-card:hover {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .content-card-body {
+        padding: 20px;
+    }
+
+    .content-card-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .content-card-text {
+        font-size: 16px;
+        color: #666;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 5%; /* Adjust the width of the controls */
+    }
+
+    /* Customize carousel indicators */
+    .carousel-indicators .active {
+        background-color: black; /* Change active dot color */
+    }
+
+    .carousel-indicators li {
+        background-color: gray; /* Change default dot color */
+    }
+
+    /* Set the same height for all images in carousel */
+    .carousel-item img {
+        height: 430px; /* Adjust the height as needed */
+        object-fit: cover;
+        border-radius: 15px;
+    }
+</style>
+
+<div class="content-container">
+    <div class="row" style="background-color:rgb(251, 236, 236);margin-top: 80px;padding-top: 10px;">
+    <div class="col-4">
+    <img src="{% static 'images/cyattack.png' %}" style="height: 102%;width:120%"></div>
+    <div class="col-7">
+    <h1 class="text-center mb-5" style="font-size: 65px; color: black;font-weight: bold;">Cyber Attacks: <span style="font-size:45px">A Biggest Threat</span></h1>
+   <span style="font-size: 25px;" > Protecting against cyber attacks is not merely about defending against digital threats; it's about safeguarding the very fabric of our interconnected world. Our mission is to fortify your digital defenses,
+     ensuring that every click, every connection, remains secure against the relentless tide of cyber threats.</span></div></div><br><br><br><br><br>
+     <p style="background-color: black;text-align: center;font-size: 35px;color: white;padding: 10px;margin-bottom: 30PX;">5 MOST COMMON CYBER ATTACKS<BR><span style="color: rgb(89, 152, 223);">  (and how to protect yourself)</span></p><br><br>
+    <div id="carouselExampleControls" class="carousel slide content-carousel" data-ride="carousel">
+        <ol class="carousel-indicators">
+            {% for i in data %}
+                <li data-target="#carouselExampleControls" data-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></li>
+            {% endfor %}
+        </ol>
+        <div class="carousel-inner">
+            {% for i in data %}
+                <div class="carousel-item {% if forloop.first %} active {% endif %}">
+                    <h1 style="text-align: center;margin-bottom: 20px;">{{i.title}}</h1>
+                    <div class="content-card">
+                        <img src="{{ i.image.url }}" class="card-img-top" alt="{{ i.title }}">
+                        <div class="content-card-body">
+                            <h5 class="content-card-title" >{{ i.title }}</h5>
+                            <p class="content-card-text">{{ i.description|truncatewords:15 }}</p>
+                            <a href="{{ i.link }}" target="_blank" class="btn btn-primary">Learn More</a>
+                            <!-- Additional cyber attack information here -->
+                            <p class="content-card-text mt-3">Prevention Tip: Keep your software up-to-date to prevent vulnerabilities exploited by cyber attacks.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    // Activate carousel
+    $('.carousel').carousel();
+</script>
+
+{% endblock %}

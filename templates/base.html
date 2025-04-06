@@ -1,0 +1,203 @@
+{%load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      CyberShield</title>
+    <link rel="icon" href="{% static 'images/SHIELD1.png' %}" type="image/png">
+    <link rel="stylesheet" href="{%static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/bs-brain@2.0.3/components/navbars/navbar-1/assets/css/navbar-1.css">
+    <link rel="stylesheet" type="text/css" href="{%static 'icofont\icofont.min.css' %}">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+    <style>
+
+      a.a1{position:relative;}
+      a.a1:hover{left:20px}
+    
+      .mybg{background:rgb(251, 236, 236); color: white ; text-decoration: none; border:1px solid grey; border-radius:0% 0% 20% 0%; padding:8px;}
+      .mybg:hover{ background: linear-gradient(109.6deg, #7c1fa8 11.2%, rgb(229, 68, 121) 91.2%);}
+    
+      .a1move{position:relative}
+      .a1move:hover{padding-left:20px;}
+      body{
+        overflow-x: hidden;
+      }
+      </style>
+        
+</head>
+<body>
+ <div style="background:black;position:relative;">   
+<nav class="navbar navbar-expand-md  bsb-navbar bsb-navbar-hover bsb-navbar-caret" style="border-bottom-left-radius:100px;background-color:rgb(251, 236, 236);">
+  <div class="container">
+    <a class="navbar-brand">
+      <i class="icofont-ui-call icofont-1x text-dark "><span style="font-size:14px">UNDER ATTACK? S.O.S.LINE 800.8000.8000</span></i>
+  </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+    </button>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1">
+          <li class="nav-item">
+            <a class="nav-link active text-dark" aria-current="page" href="{% url 'signin' %}"><span style="color:blue">//</span>SIGN IN</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active text-dark" aria-current="page" href="{% url 'cont' %} "><span style="color:blue">//</span>CONTACT US</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active text-dark" aria-current="page" href="{% url 'allfaq' %}"><span style="color:blue">//</span>FAQ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active text-dark" aria-current="page" href="{% url 'newsapi' %}"><span style="color:blue">//</span>NEWS</a>
+          </li>
+           
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+</div>
+
+            <nav class="navbar navbar-expand-md bsb-navbar bsb-navbar-hover bsb-navbar-caret" style="background:black;position:relative">
+              <div class="container">
+                <a class="navbar-brand">
+                  <img class="img-fluid p-2" src={% static "images/shield.png.jpg" %} height="100px" width="100px" style="border-radius:50%;"><span style="font-size:30px;color:white;font-weight:1000;">CYBERSHIELD</span>
+              </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                </button>
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                    <div class="offcanvas-header">
+                      <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                  <div class="offcanvas-body">
+                 <ul class="navbar-nav justify-content-end flex-grow-1">
+              <li class="nav-item dropdown">
+            <a class="nav-link active text-light" href="{% url 'index' %}"  role="button"  aria-expanded="false"><span style="color:blue">//</span>HOME</a>
+            
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link active text-light" href="{% url 'about' %}" role="button"  aria-expanded="false"><span style="color:blue">//</span>ABOUT US</a>
+            
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link active text-light" href="{% url 'alllawyer' %}"  role="button"  aria-expanded="false"><span style="color:blue">//</span>LAWYERS</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link active text-light" href="{% url 'alllaws' %}"  role="button"  aria-expanded="false"><span style="color:blue">//</span>LAWS</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-light" href="#!" id="rateDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><span style="color:blue">//</span>USER</a>
+            <ul class="dropdown-menu border-0 shadow bsb-zoomIn" aria-labelledby="rateDropdown">
+              <li><a class="dropdown-item" href="{% url 'userprof' %}">USER PROFILE</a></li>
+              <li><a class="dropdown-item" href="{% url 'editprof' %}">EDIT PROFILE</a></li>
+              <li><a class="dropdown-item" href="{% url 'forget' %}">FORGOT PASSWORD</a></li>
+              <li><a class="dropdown-item" href="{% url 'changepass' %}">CHANGE PASSWORD</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+{%block content%}
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+{%endblock%}
+
+    <!--<i class="icofont-ui-call"></i>
+    <i class="icofont-facebook icofont-3x"></i>
+    <i class="icofont-kid icofont-5x"></i>
+    <i class="icofont-flora-flower icofont-10x"></i>-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <footer style="background:black;position:relative;padding-top: 70px;">
+      <script src="/docs/5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+      <div class-"container" style="position:static">
+
+      <div class="row p-4 text-light" width="100%" style="line-height: 2;">
+        <div class="col-1 pt-4"><img class="img-fluid" src={% static "images/shield.png.jpg" %} style="border-radius:50%;"></div>
+        <div class="col-3" style="position:relative">
+          <h2><span class="border-bottom border-3 pb-2">Abou</span>t Us</h2>
+          <p class="text-secondary pt-3" style="text-align:justify;font-size: 18px;">We are web tech company that provides you solution to every security issue. From securinhg your data to work place we assure you 
+            the best services
+          </p>
+        </div>
+        <div class="col-2">
+          <h2 class="pb-3"><span class="border-bottom border-3 pb-2">Get In</span> Touch</h2>
+          <i class="icofont-location-pin text-secondary" style="font-size: 18px;">Street 5, khalsa college,<br>&nbsp;&nbsp;&nbsp; amritsar</i><br>
+          <i class="icofont-ui-call text-secondary" style="font-size: 18px;">+91 9056390208</i><br>
+          <i class="icofont-ui-message text-secondary" style="font-size: 18px;">&nbsp;cybershield@gmail.com</i> <br>
+          <i class="icofont-clock-time text-secondary" style="font-size: 18px;">Mon-Fri,9AM-6PM</i><br>
+          <br><bR>
+        </div>
+        <div class="col-2">
+          <h2 class="pb-3"><span class="border-bottom border-3 pb-2">Usefu</span>l Links</h2>
+          <A HREF="{% url 'helpnsup' %}" class="a1move text-warning-subtle" style="text-decoration:none;font-size: 18px;">//HELPDESK</A><br>
+          <A HREF="{% url 'alllaws' %}" class="a1move text-warning-subtle" style="text-decoration:none;font-size: 18px;">//LAWS</A><br>
+          <A HREF="{% url 'review' %}" class="a1move text-warning-subtle" style="text-decoration:none;font-size: 18px;">//REVIEWS</A><br>
+        </div>
+        <div class="col-2"><H3 class="pb-3"><span class="border-bottom border-3 pb-2">Compa</span>ny</H3>
+          <A HREF="{% url 'alllawyer' %}" class="a1move" style="text-decoration:none;font-size: 18px;">//LAWYERS</A><br>
+          <A HREF="{% url 'privacypolicy' %}" class="a1move" style="text-decoration:none;font-size: 18px;">//PRIVACY POLICY</A><br>
+          <A HREF="{% url 'about' %}" class="a1move" style="text-decoration:none;font-size: 18px;">//OUR TEAM</A></div>
+        <div class="col-2">
+          <h2 class="pb-4"><span class="border-bottom border-3 pb-2">Follow</span> Us On</h2>
+            <a href="https://www.facebook.com/" class="mybg" style="background-color: black;" target="_blank"><i class="icofont-facebook"></i></a>
+            <a href="https://www.instagram.com/_cybershield_16/?igsh=MWV3azAwbmZtcGlxdw%3D%3D" target="_blank" class="mybg " style="background-color: black;"><i class="icofont-instagram"></i></a>
+            <a href="https://twitter.com/x/migrate?tok=eyJlIjoiLz9sYW5nLWVuIiwidCI6MTcxNjU2MTY1M30hJXDsAr6W1ZPLXTYfppot" target="_blank" class="mybg " style="background-color: black;"><i class="icofont-twitter"></i></a><br><br>
+            <a href="https://in.pinterest.com/ideas/" class="mybg " style="background-color: black;" target="_blank"><i class="icofont-pinterest"></i></a>
+            <a href="https://www.linkedin.com/home" class="mybg " style="background-color: black;" target="_blank"><i class="icofont-linkedin"></i></a>
+            <a href="https://www.youtube.com/@CyberShield_394" class="mybg " style="background-color: black;" target="_blank"><i class="icofont-youtube"></i></a>
+          </div>
+        </div>
+        <br>
+      </div>
+      </div>
+      <div class="row  text-light" style="border-top-left-radius:100px;border-bottom-right-radius:0px;">
+        <div class="col-3">
+          </div>
+        <div class="col-6">
+          <h5 style="text-align: center;vertical-align: bottom;">&copy; Garima Lakhanpal, Priyanka, 2024</h5>
+        </div>
+        <div class="col-3 pt-2">
+      </div>
+      </div>
+        <div class="row  text-dark mybg me-0" style="border-top-left-radius:100px;border-bottom-right-radius:0px;">
+          <div class="col-3">
+          <P class="ps-3 pt-2" style="font-size:20px;color:black;font-weight:1000;">CYBERSHIELD</P></div>
+          <div class="col-6">
+          </div>
+          <div class="col-3 pt-2">
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <a HREF="{% url 'index' %}">HOME</a>&nbsp;&nbsp;//&nbsp;&nbsp;
+            <a HREF="{% url 'cont' %}">CONTACT US</a>
+        </div>
+        </div>
+      </footer>
+      <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+      <script>
+        AOS.init()
+      </script>
+<!-- jQuery first, then Bootstrap JS -->
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+

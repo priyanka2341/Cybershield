@@ -1,0 +1,78 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+    body{
+        background-color: rgb(251, 236, 236);
+    }
+</style>
+<center>
+    <h1 style="color:rgb(251, 236, 236);background-color: black;margin-right: 90px;margin-left: -10px;" class="mt-3">FILE SCANNING RESULT</h1>
+</center>
+<br><br>
+<div class="row">
+    <div class="col-3" style="background-color: black;padding-left: 40px;padding-right: -30px;margin-left: 50px;">
+        <img src="{% static 'images/fscan.webp' %}" alt="" height="150px" width="200px"><br><br>
+        <div style="color: white;">Status:<span style="color: blue;">  {{status}}</span></div><br>
+        <div style="color: white;">File Size:<span style="color: blue;">  {{size_byte}} bytes</span></div><br>
+        <div style="color: white;">Date:<span style="color: blue;">  {{fldate}}</span></div><br>
+        <div style="color: white;background-color:green;margin-right: 40px;text-align: center;">Secure</div>
+
+
+    </div>
+
+    <div class="col-7" style="border-left: 1px;margin-left: 40px;">
+        <center>
+            <table style="border: 2px solid rgb(235, 230, 230); border-collapse: collapse;background-color: black;width: 600px;margin-top: -10px;">
+                <tr>
+                    <th colspan="2"><h4 style="color:green;text-align: center;background-color: rgb(156, 148, 148);padding:10px;width:600px">STATISTICS</h4></th>
+                </tr>
+                <tr style="border: 2px solid white;color: white;cell-padding:5px;height: 40px;">
+                    <th style="color: blue;width: 50%;padding-left: 50px;">Content Report</th>
+                    <th style="color: blue;width: 50%;padding-left: 50px;">Detection Result</th>
+                </tr>
+                {% for key, value in stats.items %}
+                <tr style="border: 2px solid white;cell-padding:5px;height: 40px;">
+                    <td style="color: white;padding-left: 50px;">{{ key }}</td>
+                    <td style="color: white;padding-left: 50px;">{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </center>
+    </div>
+</div>
+<div class="card p-5 " style="position:absolute;left:25%;width:70%;background-color:rgb(171, 162, 162);margin-top: 140px;">
+    <p style="font-size:30px;text-align: center;color: rgb(6, 6, 6);">ANTIVIRUS AND THEIR RESULTS <span style="color:red;font-size:20px">(Number Of Results: {{l|length}})</span></p>
+    <div style="display:flex;">
+        <div style="width:70%;">
+            <table>
+                <tr style="background-color: black;color: white;">
+                    <th style="padding-left: 40px;">Antivirus</th>
+                    <th style="padding-left: 40px;padding-right: 40px;">Scanned Result</th>
+                </tr>
+                {% for le in l|slice:":38" %}
+                <tr style="background-color: rgb(218, 209, 209);color:black;">
+                    <td style="padding-left: 40px;">{{le.0}}</td>
+                    <td style="padding-left: 40px;padding-right: 40px;">{{le.1}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        <div style="width:70%;">
+            <table>
+                <tr style="background-color: black;color: white;">
+                    <th style="padding-left: 40px;">Antivirus</th>
+                    <th style="padding-left: 40px;padding-right: 40px;">Scanned Result</th>
+                </tr>
+                {% for le in l|slice:"38:" %}
+                <tr style="background-color: rgb(218, 209, 209);color:black;">
+                    <td style="padding-left: 40px;">{{le.0}}</td>
+                    <td style="padding-left: 40px;padding-right: 40px;">{{le.1}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,489 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/bs-brain@2.0.3/components/navbars/navbar-1/assets/css/navbar-1.css">
+    <link rel="stylesheet" type="text/css" href="{%static 'icofont\icofont.min.css' %}">
+    <title>CyberShield:ultimate protector against malicious intents</title>
+    <style>
+    body{
+      background-color:rgb(251, 236, 236);
+  
+      }
+      #upward{
+        transition:transform 0.4s ease;
+
+      }
+      #upward:hover{
+        transform:translateY(-22px)
+      }
+    img.image{
+      height:290px;
+      width:250px;
+      box-shadow: 0px 0px 8px 10px white;
+    }
+
+          
+    * {
+      transition: 0.5s;
+    }
+    .h-100 {
+      height: 100vh !important;
+    }
+    .align-middle {
+      position: relative;
+      top: 50%;
+      transform: translateY(-34%);
+    }
+    .column {
+      margin-top: 3rem;
+      padding-left: 3rem;
+    }
+    .column:hover {
+      padding-left: 0;
+    }
+    .column:hover .card .txt {
+      margin-left: 1rem;
+    }
+    .column:hover .card .txt h1, .column:hover .card .txt p {
+      color: black;
+      opacity: 1;
+    }
+    .column:hover a {
+      color: black;
+    }
+    .column:hover a:after {
+      width: 10%;
+    }
+    .card {
+      max-width:270px ;
+      max-height: 600px;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      color: black;
+      font-family: "Oswald", sans-serif;
+      box-shadow: 0 0 8px  rgb(251, 236, 236);
+      flex: 0 0 auto;
+      background:rgb(251, 236, 236);margin-top: 25px;
+
+      }
+    .card .txt {
+      margin-left: 0rem;
+      z-index: 1;
+    }
+    .card .txt h1 {
+      font-size: 1.5rem;
+      font-weight: 150;
+      text-transform: uppercase;
+      font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    .card .txt p {
+      font-size: 15px;
+      font-family: "Open Sans", sans-serif;
+      margin-top: 10px;
+      opacity: 0;
+      color: white;
+    }
+    .card a {
+      z-index: 3;
+      font-size: 0.7rem;
+      color:white;
+      margin-left: 1rem;
+      position: relative;
+      bottom: -0.5rem;
+      text-transform: uppercase;
+    }
+    .card a:after {
+      content: "";
+      display: inline-block;
+      height: 0.5em;
+      width: 0;
+      margin-right: -100%;
+      margin-left: 10px;
+      border-top: 1px solid black;
+      transition: 0.5s;
+    }
+    .card .ico-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card-deck{
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x:scroll;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:auto;
+      
+    }
+    .container1 {
+      position: relative;
+      width: 100%;}
+
+    #imgg {
+      opacity: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: .5s ease;
+      backface-visibility: hidden;
+    }
+
+    .middle {
+      transition: .5s ease;
+      opacity: 0;
+      position: absolute;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+      text-align: center;font-size: 23px;
+    }
+
+    .container1:hover #imgg {
+      opacity: 0.3;
+    }
+
+    .container1:hover .middle {
+      opacity: 1;
+    }
+
+    .box-container {
+        display: flex;
+        animation: moveLeft 80s linear infinite;
+    'p0'}
+
+
+    @keyframes moveLeft {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-100%);
+        }
+        0% {
+            transform: translateX(0);
+        }
+    }
+    </style>
+                         
+</head>
+<body >
+<div style="background-image: url({% static 'images/indexcyber.avif' %});background-size:cover;height:350px;" >
+<center><h1 style="font-weight:bold; font-size: 50px;margin-top: 40px;padding-top: 30px;" class="text-light">CYBER SECURITY<br> IS NOT <br><span style="padding-left:1px;">OPTIONAL</span></h1>
+  <p style="font-size:20px;" class="text-light">Cyber attacks can cause on average $1.5 billion to a <br>company, with our advanced A! system we can block<br>
+  the attack before it happens...</p> 
+  </center>
+ 
+</div>
+<br><br><br><br><br>
+<div >
+  <p style="text-align: center;color: blue;font-size: 35px;" >OUR SERVICES</p><br>
+  <p style="font-size: 23px;text-align: center;font-weight: bold;color:black;" data-aos="zoom-out">360<sup>o</sup> PROTECTION<br>
+    <span class="text-dark" style="font-size: 20px;font-weight: lighter;" data-aos="zoom-out">Our full range of services  doesn’t leave any space  for malicious outrages.<br>Let's check some of our services </span></p>
+</div>
+
+<div class="row pt-5 pb-5" style="background:rgb(227, 214, 214);">
+  
+  <div class="col-1"></div>
+  <div class="col-2 pb-4 " id="upward" style="background:black;border-bottom-right-radius:100px;border-top-left-radius:100px;margin-left: 90px;" data-aos="zoom-in">
+    <img src={% static "images/virus.png" %} style="width:90px;margin:50px;">
+    <br>
+    <div style="font-weight: bold;font-size:20px;text-align:center;color:white;"> URL SCANNING <br>
+   <span class="text-light" style="font-size:10px;" >The system will prevent system from virus hacking</span></div><br>
+<div style="display:flex;justify-content:center;">
+  <a href="{% url 'urlscan' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+  </div>
+</div>
+
+<div class="col-2  pb-4 ms-4 " id="upward" style="background:rgb(251, 236, 236);box-shadow: 1px 1px 9px 10px rgb(171, 169, 169) ;border-bottom-right-radius:100px;border-top-left-radius:100px;" data-aos="zoom-in">
+  <img src={% static "images/port.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:black;text-align:center;"> DOMAIN SCANNING <br>
+ <span class="text-dark" style="font-size:10px;" >Protect your systems from being infected by malware attacks.
+
+ </span></div><br>
+<div style="display:flex;justify-content:center;">
+  <a href="{% url 'domainscan' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+
+<div class="col-2  pb-4 ms-4" id="upward" style="background:black;border-bottom-right-radius:100px;border-top-left-radius:100px;" data-aos="zoom-in">
+  <img src={% static "images/server.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:white;text-align:center;"> WHOIS SCANNING <br>
+ <span class="text-light" style="font-size:10px;" >Protect sensitive data and ensure the overall security of your servers. </span></div><br>
+<div style="display:flex;justify-content:center;">
+  <a href="{% url 'whoisscan' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+
+<div class="col-2  pb-4 ms-4 " id="upward" style="box-shadow: 1px 1px 9px 10px rgb(171, 169, 169) ;background:rgb(251, 236, 236);border-bottom-right-radius:100px;border-top-left-radius:100px;" data-aos="zoom-in">
+  <img src={% static "images/file.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:black;text-align:center;"> IP SCANNING <br>
+ <span class="text-dark" style="font-size:10px;" >Protect sensitive data and ensure the overall security of your servers. </span></div><br>
+<div style="display:flex;justify-content:center;">
+  <a href="{% url 'ipscan' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+<br>
+<div class="col-1"></div>
+<div class="col-2  pb-4  mt-5" id="upward" style="box-shadow: 1px 1px 9px 10px rgb(171, 169, 169)  ;background:rgb(251, 236, 236);border-bottom-right-radius:100px;border-top-left-radius:100px;margin-left: 210px;" data-aos="zoom-in">
+  <img src={% static "images/url-icon.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:black;text-align:center;"> SUSPICIOUS FILE SCANNING <br>
+ <span class="text-dark" style="font-size:10px;" >Protect sensitive data and ensure the overall security of your servers. </span></div><br>
+<div style="display:flex;justify-content:center;">
+  <a href="{% url 'filescan' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+
+<div class="col-2  pb-4 ms-4 mt-5" id="upward" style="box-shadow: 0px 0px 6px 8px rgb(191, 184, 184) ;background:black;border-bottom-right-radius:100px;border-top-left-radius:100px;" data-aos="zoom-in">
+  <img src={% static "images/secure.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:white;text-align:center;">PORT SCANNING <br>
+ <span class="text-light" style="font-size:10px;" >Protect sensitive data and ensure the overall security of your servers. </span></div><br>
+<div style="display:flex;justify-content:center;">
+<a href="{% url 'quickscan' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+<div class="col-2  pb-4 ms-4 mt-5" id="upward" style="box-shadow: 1px 1px 9px 10px rgb(171, 169, 169) ;background:rgb(251, 236, 236);border-bottom-right-radius:100px;border-top-left-radius:100px;" data-aos="zoom-in">
+  <img src={% static "images/port.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:black;text-align:center;">BANNER GRABBING<br>
+ <span class="text-dark" style="font-size:10px;" >Protect sensitive data and ensure the overall security of your servers. </span></div><br>
+<div style="display:flex;justify-content:center;">
+<a href="{% url 'bannergrab' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+<div class="col-2  pb-4 ms-4 mt-5" id="upward" style="box-shadow: 0px 0px 6px 8px rgb(191, 184, 184) ;background:black;border-bottom-right-radius:100px;border-top-left-radius:100px;" data-aos="zoom-in">
+  <img src={% static "images/secure.png" %} style="width:90px;margin:50px;">
+  <br>
+  <div style="font-weight: bold;font-size:20px;color:white;text-align:center;"> TEXT ENCRYPTION & DECRYPTION<br>
+ <span class="text-light" style="font-size:10px;" >Protect sensitive data and ensure the overall security of your servers. </span></div><br>
+<div style="display:flex;justify-content:center;">
+  <a href="{% url 'text_encryption' %}" class=" btn btn-outline-light text-light bg-dark btn-sm">Check now</a>
+</div>
+</div>
+</div>
+<br><br><br><br><br><br>
+                                                                                      
+<!---- choose us   -->
+<div class="row">  
+  <div class="col-5" style="margin-left: 110px;">
+    <p style="font-size: 22px;color: blue;">Why choose us</p>
+    <h2 style="font-size: 37px;">Cyber Security Skills Gap Widens As Demand For Experts Continues To Soar</h2><br>
+    <p style="font-size: 22px;">Choosing us as your cybersecurity agent means entrusting your digital assets to a team of seasoned experts with a proven
+       track record in safeguarding organizations against cyber threats. With years of experience and industry-leading certifications,
+       our team is equipped to provide comprehensive solutions tailored to your unique needs.</p>
+    <p class="mybg" style="margin-right:74%;color: rgb(243, 213, 213);background-color: black;"><a href="{% url 'cont' %}" style="text-decoration: none;color: white;">Contact us for more</a></p>
+  </div>
+  <div class="col-5 ms-5">
+    <div class="container1">
+      <img src="{% static 'images/why.jpg' %}" style="height:100%;width:100%;margin-top: 20px; box-shadow: 10px 10px 30px 20px rgb(144, 139, 139) ;" id="imgg">
+      <div class="middle" >
+        Contact us for more details<br>
+        <button style="background-color: rgb(251, 236, 236);border: none;" class="mybg"><a href="{% url 'cont' %}" style="text-decoration: none;color: black;">
+          Contact us
+        </a>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<br><br><br><br><br><br>
+
+
+<div class="row" style="background-color:rgb(227, 214, 214);overflow: hidden;display: flex;">
+ <div style="background-color: black;margin-top: 8px;margin-bottom: 10px;"><p style="text-align: center;color:rgb(191, 184, 184);padding: 10px;font-size: 30px;"><span style="color: white;font-size: 30px;">Empowering Cybersecurity :</span> Alerts ,Attacks ,Laws ,Tips ,Threats</p></div>
+ <div class="box-container">
+  <div class="col-1"></div>
+<div class="col-3 m-4"  style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:red;padding-left:30px;">CYBER ALERTS</span>
+  Stay updated with the latest cyber alerts and security advisories. Be informed about potential threats to your digital assets.
+  <a href="{% url 'allalert' %}"  style="color: white;">Learn More</a></div>
+<div class="col-3 m-4"   style="background-color:black;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:white;padding-left: 30px;">CYBER ATTACKS</span><br>
+  Learn about recent cyber attacks and their impact on individuals, organizations, and governments. Understand the tactics used by cybercriminals.<br>
+  <a href="{% url 'allcyber_attacks' %}"  style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+<span style="font-size: 30px;color:red;padding-left: 30px;">CYBER LAWS</span><br>
+Explore the legal framework surrounding cybercrimes, data protection, and privacy regulations. Understand your rights and responsibilities in the digital realm.<br>
+<a href="{% url 'alllaws' %}"  style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:white;padding-left: 30px;">SECURITY TIPS</span><br>
+  Discover practical security tips to safeguard your personal information, devices, and online accounts from cyber threats. Implement best practices to enhance your digital security.<br>
+  <a href="{% url 'allsecurity_tips' %}"  style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:red;padding-left: 30px;">CYBER THREATS</span><br>
+  Explore the evolving landscape of cyber threats, including malware, phishing attacks, ransomware, and more. Stay vigilant against emerging cyber risks.<br>
+  <a href="{% url 'allthreats' %}"  style="color: white;">Learn More</a></div>
+<div class="col-3 m-4"  style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:white;padding-left: 30px;">CYBER ALERTS</span><br>
+  Stay updated with the latest cyber alerts and security advisories. Be informed about potential threats to your digital assets.<br>
+  <a href="{% url 'allalert' %}"  style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color: black;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:red;padding-left: 30px;">CYBER ATTACKS</span><br>
+  Learn about recent cyber attacks and their impact on individuals, organizations, and governments. Understand the tactics used by cybercriminals.<br>
+  <a href="{% url 'allcyber_attacks' %}"      style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:white;padding-left: 30px;">CYBER LAWS</span><br>
+  Explore the legal framework surrounding cybercrimes, data protection, and privacy regulations. Understand your rights and responsibilities in the digital realm.<br>
+  <a href="{% url 'alllaws' %}"    style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color:black ;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:red;padding-left: 30px;">SECURITY TIPS</span><br>
+  Discover practical security tips to safeguard your personal information, devices, and online accounts from cyber threats. Implement best practices to enhance your digital security.<br>
+  <a href="{% url 'allsecurity_tips' %}" style="color: white;">Learn More</a>
+</div>
+<div class="col-3 m-4"   style="background-color:black;border: 10px solid white;height:280px;width:300px;flex-shrink: 0;color: rgb(243, 213, 213);padding:15px;">
+  <span style="font-size: 30px;color:white;padding-left: 30px;">CYBER THREATS</span><br>
+  Explore the evolving landscape of cyber threats, including malware, phishing attacks, ransomware, and more. Stay vigilant against emerging cyber risks.<br>
+  <a href="{% url 'allthreats' %}" style="color: white;">Learn More</a>
+</div>
+</div>
+</div>
+
+<!--customer say-->
+
+<div class="container h-100 " style="margin-top: 130px;">
+  <p style="font-size: 40px;margin-left: 25px;font-weight:600;">Customer's Feedback: Your Voice, Our Inspiration  </p>
+  <div class="row">
+    <p style="color:blue;margin-left:25px;font-size: 25px;">CUSTOMERS SAY
+    <div class="card-deck">
+    <div class="col-md-3 col-sm-3 column">
+     <div class="card">
+        <img src={% static "images/person2.jpg" %}  class="image">
+        <div class="txt ">
+          <h1>JAMES <br>GOSLING
+</h1>
+          <p>My experience with Cyber Shield has been nothing short of exceptional. Their cyber security solutions not only 
+            protected my data but also provided peace of mind. Highly recommend!</p>
+          </div>
+        <div class="ico-card">      
+      </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-3 column">
+      <div class="card ">
+        <img src={% static "images/person3.jpg" %} class="image">
+        <div class="txt">
+          <h1>JENNY<br>LAREN
+</h1>
+          <p>The team truly understands the intricacies of cyber threats. Their proactive approach helped us stay
+             ahead of potential risks. Thank you for keeping our business secure</p>
+        </div>
+      <div class="ico-card">
+      </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-3 column">
+      <div class="card">
+        <img src={% static "images/person4.jpg" %}  class="image">
+       <div class="txt">
+          <h1>NATALIA<br>HOPE</h1>
+          <p> Whenever we encountered an issue, the support team  was quick to assist. Their dedication to resolving issues
+             promptly is commendable. Trustworthy partners for all our cyber security needs</p>
+       </div>
+      <div class="ico-card">
+      </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-3 column">
+      <div class="card">
+        <img src={% static "images/p1.jpg" %}  class="image">
+        <div class="txt">
+          <h1>SID<br>HOPPER</h1>
+          <p>Offers comprehensive cyber security solutions at competitive prices. Their commitment to delivering quality service without breaking
+             the bank is truly commendable. Couldn't be happier with the results</p>
+        </div>
+      <div class="ico-card">
+      </div>
+      </div>
+    </div>     
+    <div class="col-md-3 col-sm-3 column">
+      <div class="card">
+        <img src={% static "images/p5.jpg" %}  class="image">
+        <div class="txt">
+          <h1>ROSY <br>SINCLAIR</h1>
+          <p>Their robust cyber security measures have effectively safeguarded our sensitive
+             information. It's reassuring to know that our data is in capable hands</p>
+        </div>
+      <div class="ico-card">
+      </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-3 column ">
+      <div class="card">
+        <img src={% static "images/person6.jpg" %}  class="image">
+        <div class="txt">
+          <h1>JOS <br>ROBERT</h1>
+          <p>The team  goes above and beyond to ensure client satisfaction. Their proactive communication and personalized approach make them stand out from the crowd. Highly recommend 
+            their services to anyone in need of top-notch cyber security solutions</p>
+        </div>
+      <div class="ico-card">
+      </div>
+      </div>
+    </div></div></div></div><br><br><br><br>
+
+
+        
+
+    
+<div  class="row" style="margin-top: 50px;height: 710px; position: relative;background-color: black;>
+ 
+  <div style="position: relative;">
+ <p style="text-align: center; font-size: 25px;margin-top: 70px;color: blue;margin-left: 230px;">GET STARTED NOW</p>
+  <p style="text-align: center;font-size: 45px;font-weight: 700;margin-bottom: 80px;color: white;margin-left:230px;">Send us a message</p>
+  <img src={% static "images/mess.webp" %} style="margin-top: -10px;width:620px;height:700px;margin-bottom: 300px;margin-top: -260px;">
+  <center>
+    <form action="" method="POST">
+      {% csrf_token %}
+      {{ msg }}
+      <div class="form-group row">
+        <div class="col-3"> </div>
+        <div class="col-2" style="margin-left: 250px;margin-top: -730px;" data-aos="fade-right">
+          <input type="text" name="nm" class="form-control" placeholder="Your Name(Required)" style="height: 40px;width:150px">
+        </div>
+        <div class="col-2 ms-2" data-aos="zoom-in" style="margin-top: -730px;">
+          <input type="text" name="ph" class="form-control" placeholder="Your Phone(Required)" style="height: 40px;width:150px">
+        </div>
+        <div class="col-2 " data-aos="fade-left" style="margin-top: -730px;">
+          <input type="text" name="em" class="form-control" placeholder="Your Email(Required)" style="height: 40px;width:150px">
+        </div>
+      </div><br>
+      <div class="form-group" style="margin-right: 320px;margin-left: 500px;margin-top: -710px;" data-aos="zoom-out">
+        <textarea class="form-control" name="message" rows="4" placeholder="Send your Message" style="margin-left:160px;margin-top:30px;"></textarea>
+        <button type="submit" class="bg-dark text-light mt-5" style="margin-left:460px;">Submit now</button><br><br><br>
+      </div>
+    </form>
+  </center>
+</div></div>
+    </div>
+<br><br><br><br>
+
+
+  <script src="https://unpkg.com/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+</script>
+</body></html>
+{% endblock %}
